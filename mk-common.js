@@ -271,8 +271,8 @@
       m.innerHTML = '<div class="bx"><button type="button" class="x" data-x>✕ إغلاق</button><h3>مشترك جديد / الدخول</h3>' +
         '<div class="tb"><button type="button" data-t="new">مشترك جديد</button><button type="button" data-t="old">دخول</button></div>' +
         '<div data-p="new"><p>أهلًا بك! أنشئ/ي حسابك بحساب جوجل بضغطة واحدة، أو بالبريد ورقم الجوال وكلمة المرور. حساب واحد لمكين ومنصة ميمونة.</p><a class="g" href="student.html?signup=1">إنشاء حساب جديد</a></div>' +
-        '<div data-p="old"><p>ادخل/ي بحساب جوجل، أو ببريدك الإلكتروني أو رقم جوالك وكلمة المرور: إلى لوحة الطالب (رابط الحلقة ومواعيدها، ومدة اشتراكك، وملاحظات المعلم/ة لك)، أو إلى «مكتبتي» لقراءة كتبك.</p>' +
-        '<a class="n" href="student.html">الدخول إلى لوحة الطالب</a><a class="g" href="https://maimoonah.com/library.html">الدخول إلى «مكتبتي»</a></div></div>';
+        '<div data-p="old"><p>ادخل/ي بحساب جوجل، أو ببريدك الإلكتروني أو رقم جوالك وكلمة المرور: إلى لوحة الطالب (رابط الحلقة ومواعيدها، ومدة اشتراكك، وملاحظات المعلم/ة لك).</p>' +
+        '<a class="n" href="student.html">الدخول إلى لوحة الطالب</a></div></div>';
       document.body.appendChild(m);
       m.addEventListener('click', function (e) { if (e.target === m || e.target.hasAttribute('data-x')) m.style.display = 'none'; var t = e.target.getAttribute('data-t'); if (t) show(t); });
     }
