@@ -1,0 +1,22 @@
+# ربط بوت مكين بدالة makeen-bot على Supabase (يُشغَّل يدويًا مرة واحدة أو عند تعديل الملف)
+name: makeen-bot-webhook
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/makeen-bot-webhook.yml']
+jobs:
+  hook:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set webhook and commands
+        env:
+          T: ${{ secrets.MAKEEN_TELEGRAM_BOT_TOKEN }}
+        run: |
+          API="https://api.telegram.org/bot$T"
+          curl -s "$API/setWebhook" -H 'Content-Type: application/json' -d '{"url":"https://arkopqzjjvrqrcaxroke.supabase.co/functions/v1/makeen-bot","allowed_updates":["message"],"drop_pending_updates":false}' | sed 's/"ok":/ok:/'
+          echo
+          curl -s "$API/setMyCommands" -H 'Content-Type: application/json' -d '{"commands":[{"command":"start","description":"البداية: برامج مكين والتواصل"},{"command":"programs","description":"برامج مكين"}]}'
+          echo
+          curl -s "$API/setMyDescription" -H 'Content-Type: application/json' -d '{"description":"بوت مكين للاستشارات والتدريب والتعليم: تعرّف/ي على برامج القرآن الكريم والعلوم الشرعية واحتضان المهارات، وسجّل/ي عبر واتساب. makeeneducation.com · maimoonah.com"}'
+          echo
+          curl -s "$API/getWebhookInfo" | head -c 400
