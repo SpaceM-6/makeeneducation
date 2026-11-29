@@ -25,10 +25,15 @@ def call(method, fields, files=None):
     return j
 
 def with_site(body, limit, html=False):
-    # قاعدة ثابتة: رابط مكين في كل منشور على كل قناة
-    if 'makeeneducation.com' in body.lower():
+    # قاعدة ثابتة: رابط مكين ورابط منصة ميمونة معًا في كل منشور على كل قناة
+    links = [l for l in ('makeeneducation.com', 'maimoonah.com') if l not in body.lower()]
+    if not links:
         return body[:limit]
-    suf = '\n\n🌐 <a href="https://makeeneducation.com">makeeneducation.com</a>' if html else '\n\n🌐 makeeneducation.com'
+    if html:
+        suf = ''.join(f'\n🌐 <a href="https://{l}">{l}</a>' for l in links)
+    else:
+        suf = ''.join(f'\n🌐 {l}' for l in links)
+    suf = '\n' + suf
     return body[:limit - len(suf)] + suf
 
 def main():
