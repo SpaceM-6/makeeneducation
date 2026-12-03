@@ -319,7 +319,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
   }
   function drawCal(s) {
     const box = document.getElementById('cal-' + s.id); if (!box || !window.MNAttCal) return;
-    MNAttCal.mount(box, { sub: s, marks: s.marks || {}, makeups: s.makeups || [], lessons: s.lessons || [], tz: VTZ, editable: false });
+    MNAttCal.mount(box, { sub: s, marks: s.marks || {}, makeups: s.makeups || [], lessons: s.lessons || [], tz: VTZ, editable: false, sb });
   }
   function icsFor(s) {
     const z = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
