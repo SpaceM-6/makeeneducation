@@ -1,7 +1,7 @@
 name: telegram
 on:
   push:
-    paths: ['social/telegram/queue.json']
+    paths: ['social/telegram/queue.json', 'social/telegram/delete.json']
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
@@ -20,5 +20,5 @@ jobs:
       - name: Commit
         run: |
           git config user.name "telegram-bot"; git config user.email "telegram-bot@users.noreply.github.com"
-          git add social/telegram/sent.json
+          git add social/telegram/sent.json social/telegram/delete.json 2>/dev/null || git add social/telegram/sent.json
           git diff --cached --quiet || (git commit -m "Telegram: mark sent" && (git push || (git pull --rebase && git push)))

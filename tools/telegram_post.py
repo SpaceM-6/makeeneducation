@@ -36,8 +36,24 @@ def with_site(body, limit, html=False):
     suf = '\n' + suf
     return body[:limit - len(suf)] + suf
 
+D = 'social/telegram/delete.json'
+
+def delete_pending():
+    # حذف رسائل منشورة بطلب صاحبة القناة: [{"message_id": 33, "chat": "@Makeen_Edu", "done": false}]
+    if not os.path.exists(D): return
+    items = json.load(open(D, encoding='utf-8')); changed = False
+    for it in items:
+        if it.get('done'): continue
+        try:
+            call('deleteMessage', {'chat_id': it.get('chat', CHAT), 'message_id': it['message_id']})
+            it['done'] = True; changed = True; print('deleted', it['message_id'])
+        except Exception as e:
+            print('DELETE FAILED', it['message_id'], e, file=sys.stderr)
+    if changed: json.dump(items, open(D, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
 def main():
     if not TOKEN: print('no token; skipping'); return
+    delete_pending()
     queue = json.load(open(Q, encoding='utf-8'))
     sent = json.load(open(S, encoding='utf-8')) if os.path.exists(S) else []
     now = datetime.datetime.now(datetime.timezone.utc); done = 0
