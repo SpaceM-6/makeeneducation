@@ -9,6 +9,11 @@ Q, S = 'social/telegram/queue.json', 'social/telegram/sent.json'
 
 def call(method, fields, files=None):
     url = f'https://api.telegram.org/bot{TOKEN}/{method}'
+    if files:  # روابط http تُرسل كما هي (تيليجرام يجلبها بنفسه)، والمسارات المحلية تُرفع ملفًا
+        fields = dict(fields)
+        for k, v in list(files.items()):
+            if str(v).startswith(('http://', 'https://')):
+                fields[k] = v; files.pop(k)
     if not files:
         req = urllib.request.Request(url, data=json.dumps(fields).encode(), headers={'Content-Type': 'application/json'})
     else:
