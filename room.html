@@ -187,6 +187,8 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
   .mk-inv input { width:100%; direction:ltr; text-align:left; padding:9px 10px; border:1.5px solid #DCC79A; border-radius:10px; font:600 13px Tahoma,sans-serif; margin-bottom:10px; }
   .mk-inv .row { display:flex; gap:8px; flex-wrap:wrap; }
   .mk-inv button { flex:1 1 120px; border:0; border-radius:999px; padding:10px 14px; background:#12355B; color:#F3D37A; font:800 14px Cairo,Tahoma,sans-serif; cursor:pointer; }
+  .mk-inv .opt { display:block; width:100%; margin:6px 0; background:#fff; color:#12355B; border:1.5px solid #12355B; }
+  .mk-inv .opt.sel { background:#12355B; color:#F3D37A; }
   .mk-inv button.alt { background:#fff; color:#12355B; border:1.5px solid #12355B; }
 </style>
 </head>
@@ -195,6 +197,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
   <a href="student.html" id="backA" aria-label="التنقل في المنصة دون إنهاء المكالمة">→</a>
   <div class="t"><b id="title">الغرفة الدراسية</b><small id="sub">شركة مكين للاستشارات والتدريب والتعليم</small></div>
   <div class="hbtns">
+    <button type="button" id="btnSpk" hidden>🔊 السماعة</button>
     <button type="button" id="btnQ" hidden>📖 المصحف</button>
     <button type="button" id="btnL" hidden>📝 الدرس</button>
     <button type="button" id="btnInv" hidden>👥 دعوة</button>
@@ -206,6 +209,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
 <div id="callbar" role="region" aria-label="المكالمة الجارية">
   <button type="button" class="cb-main" id="cbBack" aria-label="العودة إلى المكالمة"><i></i><span id="cbTxt">المكالمة</span><time id="cbTime"></time></button>
   <button type="button" class="ic" id="cbMic" aria-label="كتم الميكروفون" title="كتم الميكروفون">🎙</button>
+  <button type="button" class="ic" id="cbSpk" aria-label="السماعة ومستوى الصوت" title="السماعة" hidden>🔊</button>
   <button type="button" class="ic" id="cbQ" aria-label="المصحف" title="المصحف" hidden>📖</button>
   <button type="button" class="ic" id="cbL" aria-label="الدرس والواجب" title="الدرس والواجب" hidden>📝</button>
   <button type="button" class="ic" id="cbHome" aria-label="اللوحة" title="اللوحة">🏠</button>
@@ -284,7 +288,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
     if (ADMIN) diag(r);
     API = new JitsiMeetExternalAPI('8x8.vc', {
       roomName: r.room, jwt: r.jwt, parentNode: $('meet'), lang: 'ar',
-      configOverwrite: { gravatar: { disabled: true }, disableThirdPartyRequests: true, startWithVideoMuted: MODE === 'audio', startAudioOnly: MODE === 'audio', disableDeepLinking: true, prejoinConfig: { enabled: MODE !== 'audio' }, ...(MODE === 'audio' ? { toolbarButtons: AUDIO_TB, disableSelfView: true, disableTileView: true, startVideoMuted: 0 } : {}), defaultLanguage: 'ar', disableInviteFunctions: true, enableWelcomePage: false, hideConferenceSubject: false, subject: r.title || '' },
+      configOverwrite: { gravatar: { disabled: true }, disableThirdPartyRequests: true, startWithVideoMuted: MODE === 'audio', startAudioOnly: MODE === 'audio', disableDeepLinking: true, prejoinConfig: { enabled: MODE !== 'audio' }, ...(MODE === 'audio' ? { toolbarButtons: AUDIO_TB, disableSelfView: true, disableTileView: true, startVideoMuted: 0 } : {}), audioQuality: { opusMaxAverageBitrate: 64000, enableOpusDtx: false }, enableOpusRed: true, disableAP: false, defaultLanguage: 'ar', disableInviteFunctions: true, enableWelcomePage: false, hideConferenceSubject: false, subject: r.title || '' },
       interfaceConfigOverwrite: { SHOW_PROMOTIONAL_CLOSE_PAGE: false, MOBILE_APP_PROMO: false }
     });
     if (MODE === 'audio') {
@@ -320,6 +324,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
     if (!INVITE || OPENC) { $('btnQ').hidden = false; $('cbQ').hidden = false; }
     if (TEACH && SUB) { $('btnL').hidden = false; $('cbL').hidden = false; }
     if (TEACH) $('btnInv').hidden = false;
+    $('btnSpk').hidden = false; $('cbSpk').hidden = false;
   }
 
   // ===== التنقل أثناء المكالمة: صفحات المنصة والمصحف وصفحة الدرس في إطارات فوق المكالمة =====
@@ -358,6 +363,26 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
   $('btnL').onclick = () => showBrowse('lesson'); $('cbL').onclick = () => showBrowse('lesson');
   $('cbHome').onclick = () => showBrowse('home');
   $('cbBack').onclick = showCall;
+  // ===== السماعة: اختيار مخرج الصوت ورفع صوت المشاركين إلى الأقصى =====
+  async function spkModal() {
+    if (!API) return;
+    let outs = [], cur = '';
+    try { const d = await API.getAvailableDevices(); outs = (d && d.audioOutput) || []; const c = await API.getCurrentDevices(); cur = (c && c.audioOutput && c.audioOutput.deviceId) || ''; } catch (e) {}
+    try { const ps = await API.getRoomsInfo().catch(() => null); const list = ((ps && ps.rooms && ps.rooms[0] && ps.rooms[0].participants) || []); list.forEach((p) => { try { API.setParticipantVolume(p.id, 1); } catch (x) {} }); } catch (e) {}
+    const box = document.createElement('div'); box.className = 'mk-inv';
+    const esc = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const name = (o, i) => { const l = String(o.label || ''); if (/speaker|مكبر|سماعة خارجية/i.test(l)) return '🔊 ' + l; if (/head|ear|bluetooth|airpods|buds/i.test(l)) return '🎧 ' + l; return (l || ('مخرج صوت ' + (i + 1))); };
+    const opts = outs.length > 1 ? outs.map((o, i) => '<button type="button" class="opt' + (o.deviceId === cur ? ' sel' : '') + '" data-i="' + i + '">' + esc(name(o, i)) + '</button>').join('') : '';
+    box.innerHTML = '<div role="dialog" aria-label="السماعة"><h2>🔊 السماعة</h2>' + (opts ? '<p>اختر/ي مخرج الصوت:</p>' + opts : '<p>هذا الجهاز لا يتيح اختيار السماعة من المتصفح. ارفع/ي صوت الجهاز من الزر الجانبي، أو صِل/ي سماعة أذن.</p>') + '<p style="font-size:12.5px;color:#6B5A3A">رُفع صوت المشاركين في الغرفة إلى أقصاه. إن بقي صوت أحدهم غير واضح فليقترب من الميكروفون أو يستعمل سماعة بميكروفون.</p><div class="row"><button type="button" class="alt" data-x="1">إغلاق</button></div></div>';
+    document.body.appendChild(box);
+    box.addEventListener('click', async (e) => {
+      const b = e.target.closest('button'); if (!b && e.target !== box) return;
+      if (e.target === box || (b && b.dataset.x)) { box.remove(); return; }
+      const o = outs[+b.dataset.i]; if (!o) return;
+      try { await API.setAudioOutputDevice(o.label, o.deviceId); box.querySelectorAll('.opt').forEach((x) => x.classList.toggle('sel', x === b)); } catch (x) {}
+    });
+  }
+  $('btnSpk').onclick = spkModal; $('cbSpk').onclick = spkModal;
   $('cbMic').onclick = () => { try { API.executeCommand('toggleAudio'); } catch (e) {} };
   $('cbEnd').onclick = () => { if (!confirmEnd()) return; try { API.executeCommand('hangup'); } catch (e) {} setTimeout(finish, 2500); };
   function confirmEnd() { return window.confirm('إنهاء المكالمة؟'); }
