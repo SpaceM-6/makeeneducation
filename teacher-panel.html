@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://maimoonah.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://maimoonah.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://maimoonah.com; font-src 'self' https://fonts.gstatic.com data: https://maimoonah.com; img-src 'self' data: blob: https://images.unsplash.com https://*.supabase.co https://cdn.jsdelivr.net https://maimoonah.com; media-src 'self' blob: https://raw.githubusercontent.com https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://open.er-api.com https://formsubmit.co https://cdnjs.cloudflare.com https://maimoonah.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script> if (window.top !== window.self) { try { window.top.location = window.self.location; } catch (e) { document.documentElement.style.display = 'none'; } }</script>
+<script> if (window.top !== window.self && !(function(){var a=location.ancestorOrigins,r=/^https:\/\/(www\.)?(makeeneducation|maimoonah)\.com$/;if(a&&a.length){for(var i=0;i<a.length;i++)if(!r.test(a[i]))return false;return true}return r.test((document.referrer.match(/^https:\/\/[^/]+/)||[''])[0])})()) { try { window.top.location = window.self.location; } catch (e) { document.documentElement.style.display = 'none'; } }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>لوحة المعلم | شركة مكين</title>
 <link rel="canonical" href="https://makeeneducation.com/teacher-panel.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="شركة مكين"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="لوحة المعلم | شركة مكين"><meta property="og:description" content="شركة مكين للاستشارات والتدريب والتعليم: برامج القرآن الكريم وعلومه والعلوم الشرعية واللغة العربية عن بُعد."><meta property="og:image" content="https://makeeneducation.com/icons/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta name="twitter:card" content="summary">
-<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MakeenEducation"><script src="pwa.js?v=2" defer></script>
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MakeenEducation"><script src="pwa.js?v=3" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root { --navy:#12355B; --gold:#F3D37A; --ink:#1F2937; --brown:#4B5563; --line:#E2E8F0; }
@@ -234,6 +234,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
 <script src="https://maimoonah.com/js/sb.js?v=d130"></script>
 <script src="https://maimoonah.com/js/pwlogin.js?v=9"></script>
 <script src="https://maimoonah.com/js/call.js?v=3"></script>
+<script src="https://maimoonah.com/js/lesson-snaps.js?v=1"></script>
 <script src="https://maimoonah.com/js/avail.js?v=1"></script>
 <script src="https://maimoonah.com/js/instapay.js?v=10"></script>
 <script src="https://maimoonah.com/js/tlessons.js?v=18"></script>
@@ -243,6 +244,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   if (!window.supabase) { document.querySelector('main').innerHTML = '<div class="card">تعذّر الاتصال بالخادم. تأكد/ي من الإنترنت ثم حدّث/ي الصفحة.</div>'; throw new Error('no supabase'); }
   const sb = MN.sb();
+  if (MN.lessonSnapsWatch) MN.lessonSnapsWatch(sb);
   const C = window.MNClasses;
   const TZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Cairo'; } catch (e) { return 'Africa/Cairo'; } })();
   const DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
@@ -291,7 +293,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
       h += `<div class="stu-sec"><h3>🗓 متابعة الحصص</h3><p class="muted" style="font-size:13.5px">اضغط/ي على يوم الحصة لتسجيل الحضور أو الغياب أو التأجيل والتعويض، وما أخذتموه والملاحظات. كل ما تسجّله/تسجّلينه يظهر في لوحة الطالب/ة.</p>
         <div class="facts" data-stats="${s.sub_id}">${fs('حضر', stt.done, 'done')}${fs('غياب', stt.absent, 'absent')}${fs('متبقية', stt.remaining, 'remaining')}${fs('مؤجلة', stt.postponed || 0, 'postponed')}${fs('الإجمالي', stt.total, 'total')}</div>
         <div data-attcal="${s.sub_id}"></div>`;
-      h += `</div><div class="stu-sec"><h3>📖 آخر درس مسجّل</h3><div data-last>${lastLessonHtml(s)}</div></div>`;
+      h += `</div><div class="stu-sec"><h3>📖 آخر درس مسجّل</h3><div data-last>${lastLessonHtml(s)}</div><div data-snaps="${s.sub_id}"></div></div>`;
     } else if (!/البحوث/.test(s.program || '')) h += `<p class="note" style="margin-top:10px">بانتظار تفعيل الإدارة لاشتراكه، ثم تظهر هنا الغرفة وتسجيل الحصص.</p>`;
     h += `<div class="stu-sec"><h3>📋 بيانات الاشتراك والطالب/ة</h3><div class="facts">${f('البرنامج', s.program)}${f('الخطة', s.plan)}${f('نوع الاشتراك', PER[s.period])}${s.ends_on ? f('ينتهي الاشتراك', arDate(s.ends_on)) : ''}${f('المستوى', s.level)}${f('مقدار الحفظ', s.hifz)}${f('مستوى التجويد', s.tajweed)}${f('التخصص العلمي', s.specialty)}${f('المهنة', s.job)}</div></div>`;
     return h + '</div>';

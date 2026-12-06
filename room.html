@@ -2,14 +2,14 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script> if (window.top !== window.self && !/[?&]tg=1/.test(location.search)) { try { window.top.location = window.self.location; } catch (e) { document.documentElement.style.display = 'none'; } }</script>
+<script> if (window.top !== window.self && !(function(){var a=location.ancestorOrigins,r=/^https:\/\/(www\.)?(makeeneducation|maimoonah)\.com$/;if(a&&a.length){for(var i=0;i<a.length;i++)if(!r.test(a[i]))return false;return true}return r.test((document.referrer.match(/^https:\/\/[^/]+/)||[''])[0])})() && !/[?&]tg=1/.test(location.search)) { try { window.top.location = window.self.location; } catch (e) { document.documentElement.style.display = 'none'; } }</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://maimoonah.com https://cdn.jsdelivr.net https://8x8.vc https://maimoonah.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://maimoonah.com; font-src 'self' https://fonts.gstatic.com data: https://maimoonah.com; img-src 'self' data: blob: https://cdn.jsdelivr.net https://8x8.vc https://maimoonah.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://8x8.vc wss://8x8.vc https://maimoonah.com; frame-src 'self' https://8x8.vc https://maimoonah.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>الغرفة الدراسية | مكين</title>
 <link rel="canonical" href="https://makeeneducation.com/room.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="شركة مكين"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="الغرفة الدراسية | مكين"><meta property="og:description" content="شركة مكين للاستشارات والتدريب والتعليم: برامج القرآن الكريم وعلومه والعلوم الشرعية واللغة العربية عن بُعد."><meta property="og:image" content="https://makeeneducation.com/icons/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta name="twitter:card" content="summary">
-<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MakeenEducation"><script src="pwa.js?v=2" defer></script>
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MakeenEducation"><script src="pwa.js?v=3" defer></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#12355B">
@@ -160,95 +160,145 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
 @media (max-width:760px){.company-hero{background:linear-gradient(180deg,rgba(18,53,91,0) 24%,rgba(18,53,91,.5) 50%,rgba(18,53,91,0) 76%),linear-gradient(180deg,rgba(18,53,91,.5) 0%,rgba(30,58,138,.4) 100%),url('assets/hero-boy.webp') 78% top/auto 50% no-repeat,url('assets/hero-girl.webp') 78% bottom/auto 50% no-repeat,#12355B!important}}
 .company-hero h1,.company-hero .h-kicker{text-shadow:0 2px 12px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.5)}
 </style>
+<style id="mkShell">
+  :root { --cbh:calc(52px + env(safe-area-inset-top, 0px)); }
+  /* الغلاف: المكالمة تبقى فعّالة أثناء التنقل في المنصة والمصحف وصفحة الدرس */
+  #frames { position:fixed; inset:0; top:var(--cbh,52px); z-index:20; background:#FFFBF1; display:none; }
+  #frames iframe { position:absolute; inset:0; width:100%; height:100%; border:0; background:#FFFBF1; }
+  body.browse #frames { display:block; }
+  body.browse > header { display:none; }
+  body.browse #meet { position:fixed; width:2px; height:2px; left:0; bottom:0; opacity:0; pointer-events:none; overflow:hidden; }
+  #callbar { position:fixed; top:0; left:0; right:0; z-index:30; height:var(--cbh,52px); background:linear-gradient(180deg,#166534,#15803D); color:#fff; display:none; align-items:center; gap:6px; padding:0 8px; padding-top:env(safe-area-inset-top,0px); box-shadow:0 2px 10px rgba(0,0,0,.25); font-family:Cairo,Tahoma,sans-serif; }
+  body.browse #callbar { display:flex; }
+  #callbar .cb-main { flex:1; min-width:0; display:flex; align-items:center; gap:6px; background:none; border:0; color:#fff; font:800 14px Cairo,Tahoma,sans-serif; cursor:pointer; text-align:start; padding:0; }
+  #callbar .cb-main span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #callbar .cb-main i { font-style:normal; width:10px; height:10px; border-radius:50%; background:#BBF7D0; flex:0 0 auto; animation:cbBlink 1.4s infinite; }
+  #callbar .cb-main time { font-variant-numeric:tabular-nums; opacity:.9; font-size:13px; }
+  #callbar button.ic { flex:0 0 auto; width:38px; height:38px; border-radius:50%; border:1.5px solid rgba(255,255,255,.55); background:rgba(255,255,255,.12); color:#fff; font-size:17px; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
+  #callbar button.ic.on { background:#fff; color:#166534; }
+  #callbar button.ic.muted { background:#FDE68A; color:#7C2D12; border-color:#FDE68A; }
+  #callbar button.end { background:#DC2626; border-color:#DC2626; }
+  @keyframes cbBlink { 50% { opacity:.25; } }
+  header .hbtns { display:flex; gap:6px; flex:0 0 auto; }
+  @media (max-width:520px) { header .hbtns button { padding:5px 7px; font-size:12px; } }
+  .mk-inv { position:fixed; inset:0; z-index:60; background:rgba(11,30,51,.75); display:flex; align-items:center; justify-content:center; padding:16px; }
+  .mk-inv > div { background:#FFFDF8; color:#2B2416; border:1.5px solid #C9A45C; border-radius:18px; padding:18px; max-width:420px; width:100%; text-align:center; font-family:Cairo,Tahoma,sans-serif; }
+  .mk-inv h2 { margin:0 0 6px; color:#12355B; font-size:18px; } .mk-inv p { margin:0 0 10px; line-height:1.8; font-size:14px; }
+  .mk-inv input { width:100%; direction:ltr; text-align:left; padding:9px 10px; border:1.5px solid #DCC79A; border-radius:10px; font:600 13px Tahoma,sans-serif; margin-bottom:10px; }
+  .mk-inv .row { display:flex; gap:8px; flex-wrap:wrap; }
+  .mk-inv button { flex:1 1 120px; border:0; border-radius:999px; padding:10px 14px; background:#12355B; color:#F3D37A; font:800 14px Cairo,Tahoma,sans-serif; cursor:pointer; }
+  .mk-inv button.alt { background:#fff; color:#12355B; border:1.5px solid #12355B; }
+</style>
 </head>
 <body>
 <header>
-  <a href="student.html" id="backA">→</a>
+  <a href="student.html" id="backA" aria-label="التنقل في المنصة دون إنهاء المكالمة">→</a>
   <div class="t"><b id="title">الغرفة الدراسية</b><small id="sub">شركة مكين للاستشارات والتدريب والتعليم</small></div>
-  <button type="button" id="btnQ" hidden>📖 المصحف</button>
+  <div class="hbtns">
+    <button type="button" id="btnQ" hidden>📖 المصحف</button>
+    <button type="button" id="btnL" hidden>📝 الدرس</button>
+    <button type="button" id="btnInv" hidden>👥 دعوة</button>
+  </div>
 </header>
 <div class="wrap">
   <div id="meet"><div class="box" style="margin-top:12vh" id="stateBox"><span class="spin"></span><p style="margin-top:10px">جارٍ تجهيز الغرفة…</p></div></div>
-  <div id="side" hidden></div>
 </div>
+<div id="callbar" role="region" aria-label="المكالمة الجارية">
+  <button type="button" class="cb-main" id="cbBack" aria-label="العودة إلى المكالمة"><i></i><span id="cbTxt">المكالمة</span><time id="cbTime"></time></button>
+  <button type="button" class="ic" id="cbMic" aria-label="كتم الميكروفون" title="كتم الميكروفون">🎙</button>
+  <button type="button" class="ic" id="cbQ" aria-label="المصحف" title="المصحف" hidden>📖</button>
+  <button type="button" class="ic" id="cbL" aria-label="الدرس والواجب" title="الدرس والواجب" hidden>📝</button>
+  <button type="button" class="ic" id="cbHome" aria-label="اللوحة" title="اللوحة">🏠</button>
+  <button type="button" class="ic end" id="cbEnd" aria-label="إنهاء المكالمة" title="إنهاء المكالمة">✆</button>
+</div>
+<div id="frames"></div>
 <script src="https://maimoonah.com/js/vendor/supabase-2.45.4.js"></script>
 <script src="https://maimoonah.com/js/sb.js?v=d130"></script>
 <script src="https://maimoonah.com/js/classes.js?v=3"></script>
 <script src="https://maimoonah.com/js/mfa.js"></script>
 <script>
+  // داخل الغلاف نفسه؟ (فُتحت الغرفة من رابط داخل صفحة معروضة أثناء المكالمة): لا مكالمة ثانية، بل العودة إلى المكالمة الجارية
+  (function () { try { if (window.top !== window.self && window.top.MKShell) { window.top.MKShell.showCall(); document.documentElement.innerHTML = ''; try { history.back(); } catch (x) {} throw 0; } } catch (e) { if (e === 0) throw new Error('in-shell'); } })();
   const $ = (id) => document.getElementById(id);
   const AUDIO_TB = ['microphone', 'hangup', 'chat', 'raisehand', 'participants-pane', 'settings', 'fullscreen'];
-  const qs = new URLSearchParams(location.search), SUB = qs.get('sub') || '', MODE = qs.get('mode') === 'audio' ? 'audio' : 'video';
-  let API = null, ADMIN = false;
+  const qs = new URLSearchParams(location.search), SUB = qs.get('sub') || '', INVITE = (qs.get('invite') || '').replace(/[^A-Za-z0-9_-]/g, ''), MODE = INVITE || qs.get('mode') === 'audio' ? 'audio' : 'video';
+  const MUSHAF = 'https://maimoonah.com/mushaf.html';
+  let API = null, ADMIN = false, R = null, JOINED = 0, VIEW = 'call', HOME = 'student.html', LEAVING = false;
   const esc2 = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   function state(h) { $('meet').innerHTML = `<div class="box" style="margin-top:10vh">${h}</div>`; }
+  const ERR = {
+    not_configured: '<h1>الغرف الدراسية قيد التجهيز</h1><p>تُفعَّل قريبًا بإذن الله. وإلى ذلك الحين ادخل/ي الحلقة من رابطها في لوحتك.</p>',
+    expired: '<h1>انتهى الاشتراك</h1><p>جدّد/ي اشتراكك من لوحة الطالب ليعود دخول الغرفة.</p>',
+    not_yours: '<h1>هذه الغرفة لاشتراك آخر</h1><p>ادخل/ي بالبريد المسجّل في الاشتراك.</p>',
+    not_signed_in: '<h1>انتهت جلسة الدخول</h1><p>ادخل/ي من جديد من لوحة الطالب.</p>',
+    network: '<h1>تعذّر الاتصال</h1><p>تأكد/ي من الإنترنت ثم أعد/أعيدي المحاولة.</p>',
+    not_deployed: '<h1>الغرف الدراسية قيد التجهيز</h1><p>خدمة الغرف لم تُنشر بعد على الخادم.</p>',
+    key_error: '<h1>تعذّر فتح الغرفة</h1><p>مفتاح خدمة الغرف غير مقروء. تحتاج الإدارة مراجعة المفتاح الخاص في إعدادات الخادم.</p>',
+    server_error: '<h1>تعذّر فتح الغرفة</h1><p>حدث خطأ في الخادم، أعد/أعيدي المحاولة بعد قليل.</p>',
+    not_found: '<h1>الاشتراك غير موجود</h1><p>افتح/ي الغرفة من لوحة الطالب.</p>',
+    jaas_script: '<h1>تعذّر تحميل الغرفة</h1><p>لم تُحمَّل خدمة الغرف. تأكد/ي من الإنترنت، أو جرّب/ي متصفحًا آخر.</p>',
+    bad_invite: '<h1>رابط الدعوة غير صالح</h1><p>اطلب/ي من المعلم/ة رابط دعوة جديدًا.</p>',
+    invite_expired: '<h1>انتهت صلاحية رابط الدعوة</h1><p>اطلب/ي من المعلم/ة رابط دعوة جديدًا.</p>'
+  };
+  async function callFn(name, body, token) {
+    let httpStatus = 0;
+    try {
+      const r = await fetch(MN.SB_URL + '/functions/v1/' + name, { method: 'POST', headers: { apikey: MN.SB_ANON, Authorization: 'Bearer ' + (token || MN.SB_ANON), 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        .then(async (x) => { httpStatus = x.status; const t = await x.text(); try { return JSON.parse(t); } catch (e) { return { error: x.status === 404 ? 'not_deployed' : 'server_error' }; } });
+      if (r && !r.jwt && !r.error && !r.code) return { error: httpStatus === 404 ? 'not_deployed' : 'server_error', _st: httpStatus };
+      return Object.assign(r || {}, { _st: httpStatus });
+    } catch (e) { return { error: 'network', _st: 0 }; }
+  }
+
   async function start() {
     if (!window.supabase) return state('<h1>تعذّر الاتصال</h1><p>تأكد/ي من الاتصال بالإنترنت ثم حدّث/ي الصفحة.</p>');
     const sb = MN.sb();
-    const { data: { session } } = await sb.auth.getSession();
-    if (!session) return state('<h1>سجّل/ي الدخول أولًا</h1><p>ادخل/ي إلى لوحة الطالب ببريدك، ثم افتح/ي الغرفة من هناك.</p><div class="btns"><a href="student.html">لوحة الطالب</a></div>');
-    ADMIN = (session.user.email || '').toLowerCase() === MN.ADMIN_EMAIL;
-    if (ADMIN) { await MNMfa.ensure(sb); const fresh = await sb.auth.getSession(); if (fresh.data.session) session.access_token = fresh.data.session.access_token; }
-    if (ADMIN) $('backA').href = 'https://maimoonah.com/makeen-admin.html#s-students';
     let r;
-    let httpStatus = 0;
-    try {
-      r = await fetch(MN.SB_URL + '/functions/v1/room-token', { method: 'POST', headers: { apikey: MN.SB_ANON, Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json' }, body: JSON.stringify({ sub: SUB }) }).then(async (x) => { httpStatus = x.status; const t = await x.text(); try { return JSON.parse(t); } catch (e) { return { error: x.status === 404 ? 'not_deployed' : 'server_error' }; } });
-      if (r && !r.jwt && !r.error) r = { error: httpStatus === 404 ? 'not_deployed' : 'server_error' };
-    } catch (e) { r = { error: 'network' }; }
-    const ERR = {
-      not_configured: '<h1>الغرف الدراسية قيد التجهيز</h1><p>تُفعَّل قريبًا بإذن الله. وإلى ذلك الحين ادخل/ي الحلقة من رابطها في لوحتك.</p>',
-      expired: '<h1>انتهى الاشتراك</h1><p>جدّد/ي اشتراكك من لوحة الطالب ليعود دخول الغرفة.</p>',
-      not_yours: '<h1>هذه الغرفة لاشتراك آخر</h1><p>ادخل/ي بالبريد المسجّل في الاشتراك.</p>',
-      not_signed_in: '<h1>انتهت جلسة الدخول</h1><p>ادخل/ي من جديد من لوحة الطالب.</p>',
-      network: '<h1>تعذّر الاتصال</h1><p>تأكد/ي من الإنترنت ثم أعد/أعيدي المحاولة.</p>',
-      not_deployed: '<h1>الغرف الدراسية قيد التجهيز</h1><p>خدمة الغرف لم تُنشر بعد على الخادم.</p>',
-      key_error: '<h1>تعذّر فتح الغرفة</h1><p>مفتاح خدمة الغرف غير مقروء. تحتاج الإدارة مراجعة المفتاح الخاص في إعدادات الخادم.</p>',
-      server_error: '<h1>تعذّر فتح الغرفة</h1><p>حدث خطأ في الخادم، أعد/أعيدي المحاولة بعد قليل.</p>',
-      not_found: '<h1>الاشتراك غير موجود</h1><p>افتح/ي الغرفة من لوحة الطالب.</p>',
-      jaas_script: '<h1>تعذّر تحميل الغرفة</h1><p>لم تُحمَّل خدمة الغرف. تأكد/ي من الإنترنت، أو جرّب/ي متصفحًا آخر.</p>'
-    };
-    if (!r || !r.jwt) return state((ERR[r && r.error] || ERR.network) + (ADMIN ? '<p style="font-size:12.5px;color:#8A7A55" dir="ltr">code: ' + String((r && r.error) || 'network') + ' · ' + httpStatus + ' · ' + String((r && r.fn) || 'v1') + (r && r.detail ? ' · ' + String(r.detail) : '') + '</p>' : '') + '<div class="btns"><a href="student.html">لوحة الطالب</a><button class="alt" onclick="location.reload()">إعادة المحاولة</button></div>');
-    if (r.teacher) { $('backA').href = 'teacher-panel.html'; ADMIN = false; window.IS_T = true; }
-    $('title').textContent = r.title || 'الغرفة الدراسية'; $('sub').textContent = (MODE === 'audio' ? 'حلقة صوتية' : 'حلقة بالفيديو') + (ADMIN ? ' · أنتِ مشرفة الغرفة' : r.teacher ? ' · أنت/ِ معلم/ة الحلقة' : '');
+    if (INVITE) {
+      // ضيف مدعو برابط: يكتب اسمه فقط، ويدخل المكالمة الصوتية دون حساب
+      const nm = await askName(); if (!nm) return;
+      $('meet').innerHTML = '<div class="box" style="margin-top:12vh"><span class="spin"></span><p style="margin-top:10px">جارٍ تجهيز الغرفة…</p></div>';
+      r = await callFn('room-invite', { action: 'join', code: INVITE, name: nm });
+      $('backA').href = 'index.html'; HOME = 'index.html';
+    } else {
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) return state('<h1>سجّل/ي الدخول أولًا</h1><p>ادخل/ي إلى لوحة الطالب ببريدك، ثم افتح/ي الغرفة من هناك.</p><div class="btns"><a href="student.html">لوحة الطالب</a></div>');
+      ADMIN = (session.user.email || '').toLowerCase() === MN.ADMIN_EMAIL;
+      if (ADMIN) { await MNMfa.ensure(sb); const fresh = await sb.auth.getSession(); if (fresh.data.session) session.access_token = fresh.data.session.access_token; }
+      if (ADMIN) HOME = 'https://maimoonah.com/makeen-admin.html#s-students';
+      r = await callFn('room-token', { sub: SUB }, session.access_token);
+    }
+    if (!r || !r.jwt) return state((ERR[r && r.error] || ERR.network) + (ADMIN ? '<p style="font-size:12.5px;color:#8A7A55" dir="ltr">code: ' + String((r && r.error) || 'network') + ' · ' + (r && r._st) + ' · ' + String((r && r.fn) || 'v1') + (r && r.detail ? ' · ' + String(r.detail) : '') + '</p>' : '') + '<div class="btns"><a href="' + (INVITE ? 'index.html' : 'student.html') + '">' + (INVITE ? 'الرئيسية' : 'لوحة الطالب') + '</a><button class="alt" onclick="location.reload()">إعادة المحاولة</button></div>');
+    R = r;
+    if (r.teacher) { HOME = 'teacher-panel.html'; ADMIN = false; window.IS_T = true; }
+    const TEACH = ADMIN || !!r.teacher;
+    $('title').textContent = r.title || 'الغرفة الدراسية'; $('sub').textContent = (MODE === 'audio' ? 'حلقة صوتية' : 'حلقة بالفيديو') + (ADMIN ? ' · أنتِ مشرفة الغرفة' : r.teacher ? ' · أنت/ِ معلم/ة الحلقة' : INVITE ? ' · ضيف/ة مدعو/ة' : '');
     await new Promise((ok, bad) => { const s = document.createElement('script'); s.src = 'https://8x8.vc/' + r.appId + '/external_api.js'; s.onload = ok; s.onerror = bad; document.head.appendChild(s); }).catch(() => null);
     if (!window.JitsiMeetExternalAPI) return state(ERR.jaas_script + (ADMIN ? '<p style="font-size:12.5px;color:#8A7A55" dir="ltr">code: jaas_script · ' + String(r.appId || '').slice(0, 24) + '</p>' : '') + '<div class="btns"><button onclick="location.reload()">إعادة المحاولة</button></div>');
     $('meet').innerHTML = '';
-    // تشخيص للإدارة فقط: هل بيانات التذكرة بالشكل الذي تطلبه خدمة 8x8؟
-    if (ADMIN) { try {
-      const dec = (x) => JSON.parse(decodeURIComponent(escape(atob(x.replace(/-/g, '+').replace(/_/g, '/')))));
-      const [hd, pl] = r.jwt.split('.').slice(0, 2).map(dec), app = String(r.appId || ''), kid = String(hd.kid || '');
-      const ck = (ok, t) => `<li style="color:${ok ? '#166534' : '#B91C1C'}">${ok ? '✓' : '✗'} ${t}</li>`;
-      const list = ck(/^vpaas-magic-cookie-[0-9a-f]{20,40}$/.test(app), 'JAAS_APP_ID بالشكل الصحيح (vpaas-magic-cookie- دون مسافات أو أسطر)') +
-        ck(kid.startsWith(app + '/') && /^[^\s/]+\/[0-9A-Za-z]{3,40}$/.test(kid), 'JAAS_KID يبدأ بالـ AppID نفسه ثم / ثم معرّف المفتاح') +
-        ck(pl.sub === app, 'sub في التذكرة = AppID') + ck(pl.aud === 'jitsi' && pl.iss === 'chat', 'aud و iss صحيحان') +
-        ck(pl.exp * 1000 > Date.now() && pl.nbf * 1000 <= Date.now() + 60000, 'وقت التذكرة صالح') + ck(String(r.room).split('/')[1] === pl.room, 'اسم الغرفة مطابق');
-      const box = document.createElement('details'); const hh = (document.querySelector('header') || { offsetHeight: 60 }).offsetHeight; box.style.cssText = 'position:fixed;top:' + (hh + 6) + 'px;left:8px;max-width:min(92vw,460px);z-index:50;opacity:.95;background:#fff;border:1.5px solid #C9A04A;border-radius:12px;padding:8px 12px;font:13px/1.8 Cairo,Tahoma,sans-serif;color:#12355B;max-height:45vh;overflow:auto';
-      box.innerHTML = '<summary style="cursor:pointer;font-weight:800;font-size:12.5px">🔧 التشخيص</summary><ul style="margin:6px 0;padding-inline-start:18px">' + list + '</ul><div dir="ltr" style="font-size:12px;word-break:break-all">AppID: ' + esc2(app) + '<br>kid: ' + esc2(kid) + '<br>room: ' + esc2(pl.room) + '</div><p style="margin:6px 0 0">إن كانت كل العلامات ✓ والدخول مرفوض، فالمفتاح الخاص المحفوظ في Supabase ليس شريك المفتاح العام المرفوع في JaaS بهذا الـ kid: احذفي المفتاح من JaaS وأنشئي مفتاحًا جديدًا (Add API key ← Generate)، ثم ضعي ملفه الخاص كاملًا ومعرّفه الجديد في الأسرار.</p>';
-      document.body.appendChild(box);
-    } catch (e) {} }
+    if (ADMIN) diag(r);
     API = new JitsiMeetExternalAPI('8x8.vc', {
       roomName: r.room, jwt: r.jwt, parentNode: $('meet'), lang: 'ar',
       configOverwrite: { gravatar: { disabled: true }, disableThirdPartyRequests: true, startWithVideoMuted: MODE === 'audio', startAudioOnly: MODE === 'audio', disableDeepLinking: true, prejoinConfig: { enabled: MODE !== 'audio' }, ...(MODE === 'audio' ? { toolbarButtons: AUDIO_TB, disableSelfView: true, disableTileView: true, startVideoMuted: 0 } : {}), defaultLanguage: 'ar', disableInviteFunctions: true, enableWelcomePage: false, hideConferenceSubject: false, subject: r.title || '' },
       interfaceConfigOverwrite: { SHOW_PROMOTIONAL_CLOSE_PAGE: false, MOBILE_APP_PROMO: false }
     });
-    // الحلقة/المكالمة الصوتية: الكاميرا مطفأة دائمًا ولا زرّ لها (حتى لو حفظ المتصفح إعدادًا سابقًا بتشغيلها)
     if (MODE === 'audio') {
       const camOff = () => { try { API.isVideoMuted().then((m) => { if (!m) API.executeCommand('toggleVideo'); }); } catch (e) {} };
       API.addListener('videoConferenceJoined', () => { camOff(); setTimeout(camOff, 1500); });
       API.addListener('videoMuteStatusChanged', (e) => { if (e && e.muted === false) camOff(); });
     }
-    // رفض خدمة الغرف للتذكرة: رسالة واضحة، وللإدارة تفاصيل التشخيص
     API.addListener('errorOccurred', (e) => {
       const er = (e && e.error) || {}; const nm = String(er.name || er.message || '');
       if (!/auth|notAllowed|not-allowed|password|token|jwt/i.test(nm + ' ' + (er.type || ''))) return;
       let info = ''; try { const p = JSON.parse(atob(r.jwt.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); const hd = JSON.parse(atob(r.jwt.split('.')[0].replace(/-/g, '+').replace(/_/g, '/'))); info = 'kid: ' + hd.kid + ' · sub: ' + p.sub + ' · room: ' + p.room + ' · mod: ' + (p.context && p.context.user && p.context.user.moderator) + ' · err: ' + nm; } catch (x) {}
       try { API.dispose(); } catch (x) {}
+      showCall();
       state('<h1>تعذّر دخول الغرفة</h1><p>رفضت خدمة الغرف تذكرة الدخول. أبلغ/ي الإدارة، أو أعد/أعيدي المحاولة بعد قليل.</p>' + (ADMIN ? '<p style="font-size:12.5px;color:#8A7A55" dir="ltr">' + info.replace(/</g, '&lt;') + '</p><p style="font-size:13px">راجعي في لوحة JaaS أن المفتاح العام (Public key) المرفوع يطابق المفتاح الخاص في أسرار Supabase، وأن JAAS_KID هو معرّف هذا المفتاح نفسه.</p>' : '') + '<div class="btns"><button onclick="location.reload()">إعادة المحاولة</button></div>');
     });
-    // الحضور: دخول الطالب الغرفة يسجّل حضوره في حصة اليوم تلقائيًا (ومن لم يدخل تُحسب له غيابًا)
+    // الحضور: دخول الطالب الغرفة يسجّل حضوره في حصة اليوم تلقائيًا
     API.addListener('videoConferenceJoined', async () => {
-      if (ADMIN || r.teacher) return;
+      JOINED = Date.now(); tick(); armBack();
+      if (ADMIN || r.teacher || INVITE) return;
       try {
         const { data } = await MN.sb().rpc('my_subscriptions'); const x = (data || []).find((s) => s.id === SUB); if (!x || !window.MNClasses) return;
         const now = Date.now(), win = (c) => now >= c.at.getTime() - 60 * 60000 && now <= c.at.getTime() + (MNClasses.CLASS_MIN + 90) * 60000;
@@ -258,17 +308,128 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
         if (!res.error && res.data === 'ok') { try { localStorage.setItem(k, '1'); } catch (e) {} }
       } catch (e) {}
     });
-    // المعلم/ة داخل الغرفة: يُعلَن ذلك لطلابه الآخرين («في حلقة أخرى الآن»)
+    API.addListener('audioMuteStatusChanged', (e) => { const m = !!(e && e.muted); const b = $('cbMic'); b.classList.toggle('muted', m); b.textContent = m ? '🔇' : '🎙'; b.setAttribute('aria-label', m ? 'تشغيل الميكروفون' : 'كتم الميكروفون'); });
     if (r.teacher || ADMIN) (async () => { try { const { data } = await MN.sb().rpc('teacher_dashboard'); const tid = data && data.teacher && data.teacher.id; if (!tid) return; const ch = MN.sb().channel('mkteacher-' + tid); ch.subscribe((st) => { if (st === 'SUBSCRIBED') ch.track({ sub: SUB, at: Date.now() }); }); } catch (e) {} })();
-    API.addListener('readyToClose', () => { location.href = ADMIN ? 'https://maimoonah.com/makeen-admin.html#s-students' : r.teacher ? 'teacher-panel.html' : 'student.html'; });
-    $('btnQ').hidden = false;
+    API.addListener('readyToClose', () => finish());
+    $('backA').href = '#'; $('backA').onclick = (e) => { e.preventDefault(); showBrowse('home'); };
+    if (!INVITE) { $('btnQ').hidden = false; $('cbQ').hidden = false; }
+    if (TEACH) { $('btnL').hidden = false; $('cbL').hidden = false; $('btnInv').hidden = false; }
   }
-  $('btnQ').onclick = () => {
-    const s = $('side'), on = s.hidden;
-    if (on && !s.firstChild) { const f = document.createElement('iframe'); f.title = 'المصحف'; f.src = 'https://maimoonah.com/mushaf.html?sub=' + encodeURIComponent(SUB) + (ADMIN || window.IS_T ? '&lesson' : ''); s.appendChild(f); }
-    s.hidden = !on; $('btnQ').classList.toggle('on', on);
+
+  // ===== التنقل أثناء المكالمة: صفحات المنصة والمصحف وصفحة الدرس في إطارات فوق المكالمة =====
+  const FR = {};
+  function frame(key, url) {
+    let f = FR[key];
+    if (!f) {
+      f = document.createElement('iframe'); f.title = key === 'mushaf' ? 'المصحف' : key === 'lesson' ? 'درس اليوم والواجب' : 'المنصة';
+      f.allow = 'clipboard-write'; f.src = url; $('frames').appendChild(f); FR[key] = f;
+      f.addEventListener('load', () => guardFrame(f));
+    } else if (url && key === 'home' && f.dataset.reset) { f.src = url; delete f.dataset.reset; }
+    Object.keys(FR).forEach((k) => { FR[k].style.visibility = k === key ? 'visible' : 'hidden'; FR[k].style.zIndex = k === key ? 2 : 1; });
+    ['cbQ', 'cbL', 'cbHome'].forEach((id) => $(id).classList.toggle('on', { cbQ: 'mushaf', cbL: 'lesson', cbHome: 'home' }[id] === key));
+    return f;
+  }
+  // روابط الغرفة داخل الصفحات المعروضة: تعيد إلى المكالمة الجارية بدل فتح غرفة ثانية
+  function guardFrame(f) {
+    try {
+      const d = f.contentDocument; if (!d) return;
+      d.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href*="room.html"]'); if (a) { e.preventDefault(); showCall(); } }, true);
+    } catch (e) {}
+  }
+  function urlFor(key) {
+    if (key === 'mushaf') return MUSHAF + '?sub=' + encodeURIComponent(SUB) + '&call=1';
+    if (key === 'lesson') return 'lesson.html?sub=' + encodeURIComponent(SUB);
+    return HOME;
+  }
+  function showBrowse(key) {
+    if (!JOINED) return;
+    frame(key, urlFor(key));
+    VIEW = 'browse'; document.body.classList.add('browse');
+  }
+  function showCall() { VIEW = 'call'; document.body.classList.remove('browse'); }
+  window.MKShell = { showCall, showBrowse };
+  $('btnQ').onclick = () => showBrowse('mushaf'); $('cbQ').onclick = () => showBrowse('mushaf');
+  $('btnL').onclick = () => showBrowse('lesson'); $('cbL').onclick = () => showBrowse('lesson');
+  $('cbHome').onclick = () => showBrowse('home');
+  $('cbBack').onclick = showCall;
+  $('cbMic').onclick = () => { try { API.executeCommand('toggleAudio'); } catch (e) {} };
+  $('cbEnd').onclick = () => { if (!confirmEnd()) return; try { API.executeCommand('hangup'); } catch (e) {} setTimeout(finish, 2500); };
+  function confirmEnd() { return window.confirm('إنهاء المكالمة؟'); }
+  // زر الرجوع في الجهاز والمتصفح: يتنقّل بين المكالمة والمنصة ولا يُنهي المكالمة أبدًا
+  let armed = false;
+  function armBack() { if (armed) return; armed = true; try { history.pushState({ mkcall: 1 }, ''); } catch (e) {} }
+  window.addEventListener('popstate', () => {
+    if (!JOINED || LEAVING) return;
+    if (VIEW === 'call') showBrowse(FR.home || !FR.mushaf ? 'home' : 'mushaf'); else showCall();
+    try { history.pushState({ mkcall: 1 }, ''); } catch (e) {}
+  });
+  window.addEventListener('beforeunload', (e) => { if (JOINED && !LEAVING) { e.preventDefault(); e.returnValue = ''; } });
+  // مدة المكالمة في الشريط العلوي
+  function tick() { if (!JOINED) return; const s = Math.floor((Date.now() - JOINED) / 1000); $('cbTime').textContent = (s >= 3600 ? Math.floor(s / 3600) + ':' : '') + String(Math.floor(s / 60) % 60).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); setTimeout(tick, 1000); }
+  // إشعار «المكالمة جارية» في شريط الجهاز عند الخروج من التطبيق، والضغط عليه يعيد إليها
+  document.addEventListener('visibilitychange', () => {
+    try {
+      if (!JOINED || LEAVING || !navigator.serviceWorker || !window.Notification || Notification.permission !== 'granted') return;
+      navigator.serviceWorker.ready.then((reg) => {
+        if (document.hidden) reg.showNotification('📞 المكالمة جارية', { body: (R && R.title ? R.title + ' · ' : '') + 'اضغط/ي للعودة إلى المكالمة', tag: 'mk-call-live', silent: true, renotify: false, requireInteraction: true, data: { url: location.href } });
+        else reg.getNotifications({ tag: 'mk-call-live' }).then((l) => l.forEach((n) => n.close()));
+      });
+    } catch (e) {}
+  });
+  // نهاية المكالمة: يُطلب من المصحف حفظ لقطات الصفحات المعلَّمة أولًا، ثم العودة إلى اللوحة
+  let finishing = false;
+  async function finish() {
+    if (finishing) return; finishing = true; LEAVING = true;
+    try { navigator.serviceWorker && navigator.serviceWorker.ready.then((reg) => reg.getNotifications({ tag: 'mk-call-live' }).then((l) => l.forEach((n) => n.close()))); } catch (e) {}
+    const m = FR.mushaf;
+    if (m && m.contentWindow) {
+      showBrowse('mushaf'); $('cbTxt').textContent = 'جارٍ الحفظ…';
+      await new Promise((ok) => {
+        const t = setTimeout(ok, 12000);
+        window.addEventListener('message', function h(e) { if (e.origin === 'https://maimoonah.com' && e.data && e.data.mk === 'snaps-done') { clearTimeout(t); window.removeEventListener('message', h); ok(); } });
+        try { m.contentWindow.postMessage({ mk: 'call-end' }, 'https://maimoonah.com'); } catch (e) { ok(); }
+      });
+    }
+    location.href = HOME;
+  }
+
+  // ===== دعوة شخص آخر إلى المكالمة برابط (للمعلم/ة والإدارة) =====
+  $('btnInv').onclick = async () => {
+    const b = $('btnInv'); b.disabled = true;
+    const { data: { session } } = await MN.sb().auth.getSession();
+    const r = await callFn('room-invite', { action: 'create', sub: SUB, room: R && R.room }, session && session.access_token);
+    b.disabled = false;
+    const box = document.createElement('div'); box.className = 'mk-inv';
+    if (!r || !r.code) {
+      box.innerHTML = `<div><h2>تعذّر إنشاء رابط الدعوة</h2><p>${r && r.error === 'not_deployed' ? 'خدمة الدعوات لم تُفعَّل على الخادم بعد.' : 'أعد/أعيدي المحاولة بعد قليل.'}</p><div class="row"><button type="button" data-x>إغلاق</button></div></div>`;
+    } else {
+      const link = location.origin + location.pathname.replace(/[^/]*$/, '') + 'room.html?invite=' + r.code;
+      box.innerHTML = `<div><h2>👥 دعوة إلى المكالمة</h2><p>أرسل/ي هذا الرابط لمن تريد/ين دعوته. يدخل المكالمة الصوتية باسمه دون حساب، ويصلح الرابط ${r.hours ? r.hours + ' ساعات' : 'اليوم'} فقط.</p><input readonly value="${esc2(link)}" aria-label="رابط الدعوة"><div class="row"><button type="button" data-share>مشاركة الرابط</button><button type="button" data-copy class="alt">نسخ</button><button type="button" data-x class="alt">إغلاق</button></div></div>`;
+      box.querySelector('[data-copy]').onclick = () => { try { navigator.clipboard.writeText(link).then(() => { box.querySelector('[data-copy]').textContent = 'نُسخ ✓'; }); } catch (e) { box.querySelector('input').select(); } };
+      box.querySelector('[data-share]').onclick = () => { if (navigator.share) navigator.share({ title: 'دعوة إلى حلقة صوتية · مكين', text: 'ادخل/ي الحلقة الصوتية من هذا الرابط:', url: link }).catch(() => {}); else box.querySelector('[data-copy]').click(); };
+    }
+    box.addEventListener('click', (e) => { if (e.target === box || e.target.closest('[data-x]')) box.remove(); });
+    document.body.appendChild(box);
   };
-  // الموافقة الصريحة قبل أول دخول للغرفة (الطالب والمعلم)
+  function askName() {
+    return new Promise((ok) => {
+      state(`<h1>دعوة إلى حلقة صوتية</h1><p>اكتب/ي اسمك كما سيظهر للمشاركين في الحلقة.</p><input id="gName" maxlength="40" autocomplete="name" style="width:100%;padding:10px;border:1.5px solid #DCC79A;border-radius:10px;font:700 15px Cairo,Tahoma,sans-serif;margin-bottom:10px" placeholder="الاسم"><div class="btns"><button id="gGo" disabled>دخول الحلقة</button></div>`);
+      const i = $('gName'), g = $('gGo'); i.oninput = () => { g.disabled = i.value.trim().length < 2; };
+      g.onclick = () => ok(i.value.trim().slice(0, 40)); i.onkeydown = (e) => { if (e.key === 'Enter' && !g.disabled) g.click(); };
+      i.focus();
+    });
+  }
+  // تشخيص للإدارة فقط
+  function diag(r) { try {
+    const dec = (x) => JSON.parse(decodeURIComponent(escape(atob(x.replace(/-/g, '+').replace(/_/g, '/')))));
+    const [hd, pl] = r.jwt.split('.').slice(0, 2).map(dec), app = String(r.appId || ''), kid = String(hd.kid || '');
+    const ck = (ok, t) => `<li style="color:${ok ? '#166534' : '#B91C1C'}">${ok ? '✓' : '✗'} ${t}</li>`;
+    const list = ck(/^vpaas-magic-cookie-[0-9a-f]{20,40}$/.test(app), 'JAAS_APP_ID بالشكل الصحيح') + ck(kid.startsWith(app + '/'), 'JAAS_KID يبدأ بالـ AppID نفسه') + ck(pl.sub === app, 'sub في التذكرة = AppID') + ck(pl.aud === 'jitsi' && pl.iss === 'chat', 'aud و iss صحيحان') + ck(pl.exp * 1000 > Date.now() && pl.nbf * 1000 <= Date.now() + 60000, 'وقت التذكرة صالح') + ck(String(r.room).split('/')[1] === pl.room, 'اسم الغرفة مطابق');
+    const box = document.createElement('details'); const hh = (document.querySelector('header') || { offsetHeight: 60 }).offsetHeight; box.style.cssText = 'position:fixed;top:' + (hh + 6) + 'px;left:8px;max-width:min(92vw,460px);z-index:50;opacity:.95;background:#fff;border:1.5px solid #C9A04A;border-radius:12px;padding:8px 12px;font:13px/1.8 Cairo,Tahoma,sans-serif;color:#12355B;max-height:45vh;overflow:auto';
+    box.innerHTML = '<summary style="cursor:pointer;font-weight:800;font-size:12.5px">🔧 التشخيص</summary><ul style="margin:6px 0;padding-inline-start:18px">' + list + '</ul><div dir="ltr" style="font-size:12px;word-break:break-all">AppID: ' + esc2(app) + '<br>kid: ' + esc2(kid) + '<br>room: ' + esc2(pl.room) + '</div>';
+    document.body.appendChild(box);
+  } catch (e) {} }
+  // الموافقة الصريحة قبل أول دخول للغرفة
   const CONSENT_KEY = 'mn_room_consent_v1';
   function hasConsent() { try { return localStorage.getItem(CONSENT_KEY) === '1'; } catch (e) { return false; } }
   if (hasConsent()) start();
@@ -276,7 +437,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
     state(`<h1>قبل دخول الغرفة الدراسية</h1>
       <p style="text-align:right">تُعقد الحلقة عبر خدمة غرف خارجية موثوقة، وقد تُسجَّل الحصة وتُفرَّغ وتُحلَّل آليًا لمراقبة جودة العملية التعليمية، وحفظ حق الطالب/ة والمعلم/ة، ومنع تبادل وسائل التواصل الشخصية. ولا يطّلع عليها إلا الطالب/ة وإدارة مكين، وتُحذف بعد مدة محددة. التفاصيل في <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.</p>
       <label style="display:flex;gap:10px;align-items:flex-start;text-align:right;background:#F0FDF4;border:1.5px solid #10B981;border-radius:10px;padding:10px;font-weight:700;color:#12355B;cursor:pointer"><input type="checkbox" id="rcOk" style="width:22px;height:22px;flex:0 0 auto;margin-top:3px;accent-color:#10B981">قرأتُ ذلك وأوافق على دخول الغرفة وفق سياسة الخصوصية.</label>
-      <div class="btns" style="margin-top:12px"><button id="rcGo" disabled>دخول الغرفة</button><a class="alt" href="student.html">رجوع</a></div>`);
+      <div class="btns" style="margin-top:12px"><button id="rcGo" disabled>دخول الغرفة</button><a class="alt" href="${INVITE ? 'index.html' : 'student.html'}">رجوع</a></div>`);
     $('rcOk').onchange = () => { $('rcGo').disabled = !$('rcOk').checked; };
     $('rcGo').onclick = () => { try { localStorage.setItem(CONSENT_KEY, '1'); } catch (e) {} $('meet').innerHTML = '<div class="box" style="margin-top:12vh"><span class="spin"></span><p style="margin-top:10px">جارٍ تجهيز الغرفة…</p></div>'; start(); };
   }

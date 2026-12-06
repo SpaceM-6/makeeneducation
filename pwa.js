@@ -3,7 +3,7 @@ function mnWait2() { try { var k = 'mn_visit0', t = +sessionStorage.getItem(k); 
 (function () {
   try {
     if (window.top === window.self) return;
-    var ok = /(^|\.)maimoonah\.com$|^spacem-6\.github\.io$|^localhost$|^127\.0\.0\.1$/;
+    var ok = /(^|\.)(maimoonah|makeeneducation)\.com$|^spacem-6\.github\.io$|^localhost$|^127\.0\.0\.1$/;
     var anc = location.ancestorOrigins;
     var bad = anc && anc.length ? [].some.call(anc, function (o) { try { return !ok.test(new URL(o).hostname); } catch (e) { return true; } }) : false;
     if (!anc) { try { void window.top.location.hostname; } catch (e) { bad = true; } }

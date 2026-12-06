@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://maimoonah.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://maimoonah.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://maimoonah.com; font-src 'self' https://fonts.gstatic.com data: https://maimoonah.com; img-src 'self' data: blob: https://images.unsplash.com https://*.supabase.co https://cdn.jsdelivr.net https://maimoonah.com; media-src 'self' blob: https://raw.githubusercontent.com https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://open.er-api.com https://formsubmit.co https://cdnjs.cloudflare.com https://maimoonah.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script> if (window.top !== window.self) { try { window.top.location = window.self.location; } catch (e) { document.documentElement.style.display = 'none'; } }</script>
+<script> if (window.top !== window.self && !(function(){var a=location.ancestorOrigins,r=/^https:\/\/(www\.)?(makeeneducation|maimoonah)\.com$/;if(a&&a.length){for(var i=0;i<a.length;i++)if(!r.test(a[i]))return false;return true}return r.test((document.referrer.match(/^https:\/\/[^/]+/)||[''])[0])})()) { try { window.top.location = window.self.location; } catch (e) { document.documentElement.style.display = 'none'; } }</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>لوحة الطالب | شركة مكين</title>
 <link rel="canonical" href="https://makeeneducation.com/student.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="شركة مكين"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="لوحة الطالب | شركة مكين"><meta property="og:description" content="شركة مكين للاستشارات والتدريب والتعليم: برامج القرآن الكريم وعلومه والعلوم الشرعية واللغة العربية عن بُعد."><meta property="og:image" content="https://makeeneducation.com/icons/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta name="twitter:card" content="summary">
-<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MakeenEducation"><script src="pwa.js?v=2" defer></script>
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MakeenEducation"><script src="pwa.js?v=3" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root { --navy:#12355B; --gold:#F3D37A; --ink:#1F2937; --brown:#4B5563; --line:#E2E8F0; }
@@ -278,9 +278,11 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
 <script src="https://maimoonah.com/js/pwlogin.js?v=9"></script>
 <script src="https://maimoonah.com/js/catalog.js"></script>
 <script src="https://maimoonah.com/js/call.js?v=3"></script>
+<script src="https://maimoonah.com/js/lesson-snaps.js?v=1"></script>
 <script>
   if (!window.supabase) { document.querySelector('main').innerHTML = '<div class="card" style="text-align:center;padding:24px;">تعذّر الاتصال بالخادم. تأكد/ي من اتصالك بالإنترنت، ثم حدّث الصفحة.</div>'; throw new Error('supabase not loaded'); }
   const sb = MN.sb();
+  if (MN.lessonSnapsWatch) MN.lessonSnapsWatch(sb);
   const WA = '201013356935';
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -357,7 +359,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
   function lessonsHtml(s) {
     const L = s.lessons || [];
     let h = `<h3 id="lessons">الحلقة والمصحف</h3><div class="row-btns" style="margin:6px 0"><a class="btn gold" href="https://maimoonah.com/mushaf.html?sub=${s.id}${L[0] && L[0].stop_at ? '&at=' + L[0].stop_at : ''}">📖 افتح المصحف للحلقة</a></div>`;
-    if (!L.length) return h + `<p style="margin:4px 0;color:var(--brown)">بعد أول حصة يظهر هنا ما أخذته، وواجبك، وأين توقفتما.</p>`;
+    if (!L.length) return h + `<p style="margin:4px 0;color:var(--brown)">بعد أول حصة يظهر هنا ما أخذته، وواجبك، وأين توقفتما.</p>` + `<div data-snaps="${s.id}"></div>`;
     const x = L[0];
     h += `<div class="facts">
       <div class="fact"><small>آخر حصة</small><b>${arDate(x.day)}</b></div>
@@ -369,6 +371,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
     if (x.question) h += `<div class="fact" style="margin-top:8px;background:#EEF2FF;border-color:#A5B4FC"><small>❓ سؤال اليوم</small><b>${esc(x.question)}</b></div>`;
     if (x.notes) h += `<p class="note" style="margin-top:8px;white-space:pre-wrap">${esc(x.notes)}</p>`;
     if (L.length > 1) h += `<details style="margin-top:8px"><summary style="cursor:pointer;color:var(--brown);font-weight:700">الحصص السابقة (${AR(L.length - 1)})</summary><ul class="notes">${L.slice(1).map((l) => `<li><small>${arDate(l.day)}${l.grade ? ' · ' + esc(l.grade) : ''}</small>${l.taken_from ? 'أخذنا ' + rng(l.taken_from, l.taken_to) : ''}${l.hw_from ? ' · الواجب: ' + rng(l.hw_from, l.hw_to) : ''}${l.stop_at ? ' · توقفنا عند ' + posLabel(l.stop_at) : ''}${l.summary ? '\nملخص الدرس: ' + esc(l.summary) : ''}${l.question ? '\nالسؤال: ' + esc(l.question) : ''}${l.notes ? '\n' + esc(l.notes) : ''}</li>`).join('')}</ul></details>`;
+    h += `<div data-snaps="${s.id}"></div>`;
     return h;
   }
 
