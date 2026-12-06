@@ -221,9 +221,9 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
   (function () { try { if (window.top !== window.self && window.top.MKShell) { window.top.MKShell.showCall(); document.documentElement.innerHTML = ''; try { history.back(); } catch (x) {} throw 0; } } catch (e) { if (e === 0) throw new Error('in-shell'); } })();
   const $ = (id) => document.getElementById(id);
   const AUDIO_TB = ['microphone', 'hangup', 'chat', 'raisehand', 'participants-pane', 'settings', 'fullscreen'];
-  const qs = new URLSearchParams(location.search), SUB = qs.get('sub') || '', INVITE = (qs.get('invite') || '').replace(/[^A-Za-z0-9_-]/g, ''), MODE = INVITE || qs.get('mode') === 'audio' ? 'audio' : 'video';
+  const qs = new URLSearchParams(location.search), SUB = qs.get('sub') || '', INVITE = (qs.get('invite') || '').replace(/[^A-Za-z0-9_-]/g, ''), HOST = (qs.get('host') || '').replace(/[^A-Za-z0-9_-]/g, ''), MODE = INVITE || HOST || qs.get('mode') === 'audio' ? 'audio' : 'video';
   const MUSHAF = 'mushaf.html'; // مصحف مكين على دومينها
-  let API = null, ADMIN = false, R = null, JOINED = 0, VIEW = 'call', HOME = 'student.html', LEAVING = false;
+  let API = null, ADMIN = false, R = null, JOINED = 0, VIEW = 'call', HOME = 'student.html', LEAVING = false, OPENC = '';
   const esc2 = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   function state(h) { $('meet').innerHTML = `<div class="box" style="margin-top:10vh">${h}</div>`; }
   const ERR = {
@@ -266,10 +266,15 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
       ADMIN = (session.user.email || '').toLowerCase() === MN.ADMIN_EMAIL;
       if (ADMIN) { await MNMfa.ensure(sb); const fresh = await sb.auth.getSession(); if (fresh.data.session) session.access_token = fresh.data.session.access_token; }
       if (ADMIN) HOME = 'https://maimoonah.com/makeen-admin.html#s-students';
-      r = await callFn('room-token', { sub: SUB }, session.access_token);
+      if (HOST) {
+        // الغرفة العامة: صاحبها يدخل مشرفًا باسمه
+        let nm = ADMIN ? 'أ/ ميمونة' : 'المعلم/ة';
+        if (!ADMIN) { try { const { data } = await sb.rpc('teacher_dashboard'); const t = data && data.teacher; if (t && (t.first_name || t.name)) nm = 'أ/ ' + String(t.first_name || t.name).trim().split(/\s+/)[0]; } catch (e) {} }
+        r = await callFn('room-invite', { action: 'host', code: HOST, name: nm }, session.access_token);
+      } else r = await callFn('room-token', { sub: SUB }, session.access_token);
     }
     if (!r || !r.jwt) return state((ERR[r && r.error] || ERR.network) + (ADMIN ? '<p style="font-size:12.5px;color:#8A7A55" dir="ltr">code: ' + String((r && r.error) || 'network') + ' · ' + (r && r._st) + ' · ' + String((r && r.fn) || 'v1') + (r && r.detail ? ' · ' + String(r.detail) : '') + '</p>' : '') + '<div class="btns"><a href="' + (INVITE ? 'index.html' : 'student.html') + '">' + (INVITE ? 'الرئيسية' : 'لوحة الطالب') + '</a><button class="alt" onclick="location.reload()">إعادة المحاولة</button></div>');
-    R = r;
+    R = r; OPENC = r.open ? String(r.code || HOST || INVITE) : '';
     if (r.teacher) { HOME = 'teacher-panel.html'; ADMIN = false; window.IS_T = true; }
     const TEACH = ADMIN || !!r.teacher;
     $('title').textContent = r.title || 'الغرفة الدراسية'; $('sub').textContent = (MODE === 'audio' ? 'حلقة صوتية' : 'حلقة بالفيديو') + (ADMIN ? ' · أنتِ مشرفة الغرفة' : r.teacher ? ' · أنت/ِ معلم/ة الحلقة' : INVITE ? ' · ضيف/ة مدعو/ة' : '');
@@ -298,7 +303,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
     // الحضور: دخول الطالب الغرفة يسجّل حضوره في حصة اليوم تلقائيًا
     API.addListener('videoConferenceJoined', async () => {
       JOINED = Date.now(); tick(); armBack();
-      if (ADMIN || r.teacher || INVITE) return;
+      if (ADMIN || r.teacher || INVITE || !SUB) return;
       try {
         const { data } = await MN.sb().rpc('my_subscriptions'); const x = (data || []).find((s) => s.id === SUB); if (!x || !window.MNClasses) return;
         const now = Date.now(), win = (c) => now >= c.at.getTime() - 60 * 60000 && now <= c.at.getTime() + (MNClasses.CLASS_MIN + 90) * 60000;
@@ -309,11 +314,12 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
       } catch (e) {}
     });
     API.addListener('audioMuteStatusChanged', (e) => { const m = !!(e && e.muted); const b = $('cbMic'); b.classList.toggle('muted', m); b.textContent = m ? '🔇' : '🎙'; b.setAttribute('aria-label', m ? 'تشغيل الميكروفون' : 'كتم الميكروفون'); });
-    if (r.teacher || ADMIN) (async () => { try { const { data } = await MN.sb().rpc('teacher_dashboard'); const tid = data && data.teacher && data.teacher.id; if (!tid) return; const ch = MN.sb().channel('mkteacher-' + tid); ch.subscribe((st) => { if (st === 'SUBSCRIBED') ch.track({ sub: SUB, at: Date.now() }); }); } catch (e) {} })();
+    if ((r.teacher || ADMIN) && SUB) (async () => { try { const { data } = await MN.sb().rpc('teacher_dashboard'); const tid = data && data.teacher && data.teacher.id; if (!tid) return; const ch = MN.sb().channel('mkteacher-' + tid); ch.subscribe((st) => { if (st === 'SUBSCRIBED') ch.track({ sub: SUB, at: Date.now() }); }); } catch (e) {} })();
     API.addListener('readyToClose', () => finish());
     $('backA').href = '#'; $('backA').onclick = (e) => { e.preventDefault(); showBrowse('home'); };
-    if (!INVITE) { $('btnQ').hidden = false; $('cbQ').hidden = false; }
-    if (TEACH) { $('btnL').hidden = false; $('cbL').hidden = false; $('btnInv').hidden = false; }
+    if (!INVITE || OPENC) { $('btnQ').hidden = false; $('cbQ').hidden = false; }
+    if (TEACH && SUB) { $('btnL').hidden = false; $('cbL').hidden = false; }
+    if (TEACH) $('btnInv').hidden = false;
   }
 
   // ===== التنقل أثناء المكالمة: صفحات المنصة والمصحف وصفحة الدرس في إطارات فوق المكالمة =====
@@ -337,7 +343,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
     } catch (e) {}
   }
   function urlFor(key) {
-    if (key === 'mushaf') return MUSHAF + '?sub=' + encodeURIComponent(SUB) + '&call=1';
+    if (key === 'mushaf') return OPENC ? MUSHAF + '?open=' + encodeURIComponent(OPENC) + '&call=1' + (HOST ? '&host=1' : '') : MUSHAF + '?sub=' + encodeURIComponent(SUB) + '&call=1';
     if (key === 'lesson') return 'lesson.html?sub=' + encodeURIComponent(SUB);
     return HOME;
   }
@@ -397,14 +403,14 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
   $('btnInv').onclick = async () => {
     const b = $('btnInv'); b.disabled = true;
     const { data: { session } } = await MN.sb().auth.getSession();
-    const r = await callFn('room-invite', { action: 'create', sub: SUB, room: R && R.room }, session && session.access_token);
+    const r = OPENC ? { code: OPENC, hours: 0 } : await callFn('room-invite', { action: 'create', sub: SUB, room: R && R.room }, session && session.access_token);
     b.disabled = false;
     const box = document.createElement('div'); box.className = 'mk-inv';
     if (!r || !r.code) {
       box.innerHTML = `<div><h2>تعذّر إنشاء رابط الدعوة</h2><p>${r && r.error === 'not_deployed' ? 'خدمة الدعوات لم تُفعَّل على الخادم بعد.' : 'أعد/أعيدي المحاولة بعد قليل.'}</p><div class="row"><button type="button" data-x>إغلاق</button></div></div>`;
     } else {
       const link = location.origin + location.pathname.replace(/[^/]*$/, '') + 'room.html?invite=' + r.code;
-      box.innerHTML = `<div><h2>👥 دعوة إلى المكالمة</h2><p>أرسل/ي هذا الرابط لمن تريد/ين دعوته. يدخل المكالمة الصوتية باسمه دون حساب، ويصلح الرابط ${r.hours ? r.hours + ' ساعات' : 'اليوم'} فقط.</p><input readonly value="${esc2(link)}" aria-label="رابط الدعوة"><div class="row"><button type="button" data-share>مشاركة الرابط</button><button type="button" data-copy class="alt">نسخ</button><button type="button" data-x class="alt">إغلاق</button></div></div>`;
+      box.innerHTML = `<div><h2>👥 دعوة إلى المكالمة</h2><p>أرسل/ي هذا الرابط لمن تريد/ين دعوته. يدخل المكالمة الصوتية باسمه دون حساب${r.hours ? '، ويصلح الرابط ' + r.hours + ' ساعات فقط' : ''}.</p><input readonly value="${esc2(link)}" aria-label="رابط الدعوة"><div class="row"><button type="button" data-share>مشاركة الرابط</button><button type="button" data-copy class="alt">نسخ</button><button type="button" data-x class="alt">إغلاق</button></div></div>`;
       box.querySelector('[data-copy]').onclick = () => { try { navigator.clipboard.writeText(link).then(() => { box.querySelector('[data-copy]').textContent = 'نُسخ ✓'; }); } catch (e) { box.querySelector('input').select(); } };
       box.querySelector('[data-share]').onclick = () => { if (navigator.share) navigator.share({ title: 'دعوة إلى حلقة صوتية · مكين', text: 'ادخل/ي الحلقة الصوتية من هذا الرابط:', url: link }).catch(() => {}); else box.querySelector('[data-copy]').click(); };
     }
