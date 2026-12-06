@@ -59,6 +59,11 @@
   .idx { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:6px; }
   .idx button { display:flex; justify-content:space-between; gap:6px; border:1px solid #E8DCC0; background:var(--cream); border-radius:10px; padding:7px 10px; font:700 14px Cairo, Tahoma, sans-serif; color:var(--navy); cursor:pointer; text-align:right; }
   .idx button small { color:var(--brown); font-weight:600; }
+  .idx button span em { display:block; font-style:normal; font-size:11.5px; font-weight:600; color:var(--brown); opacity:.85; }
+  .idx button.cur { border-color:var(--navy); box-shadow:0 0 0 2px var(--navy) inset; background:#EEF2FF; }
+  .ixq { width:100%; box-sizing:border-box; padding:9px 12px; border:1.5px solid #E8DCC0; border-radius:10px; font:700 15px Cairo, Tahoma, sans-serif; margin:0 0 8px; background:#fff; }
+  #hSurah { cursor:pointer; }
+  #ixList { max-height:min(58vh, 520px); overflow-y:auto; overscroll-behavior:contain; padding:2px; }
   input, select, textarea { font:inherit; }
   .f label { display:block; font-weight:800; color:var(--navy); font-size:13.5px; margin:8px 0 3px; }
   .f select, .f input, .f textarea { width:100%; padding:8px 10px; border:1.5px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); }
@@ -205,13 +210,23 @@
     const close = () => d.remove(); d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-x]')) close(); });
     document.body.appendChild(d); if (onReady) onReady(d, close); return close;
   }
+  $('hSurah').addEventListener('click', () => $('btnIdx').click());
   $('btnIdx').onclick = () => {
     const bmp = LS.get('mn_mushaf_bm', 0);
     sheet(`<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="s">السور</button><button role="tab" aria-selected="false" data-tab="j">الأجزاء</button><button role="tab" aria-selected="false" data-tab="g">انتقال</button></div><div id="ixBody"></div>`, (d, close) => {
       const body = d.querySelector('#ixBody');
       const show = (t) => {
         d.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === t));
-        if (t === 's') body.innerHTML = '<div class="idx">' + M.ch.map((c, i) => `<button data-go="${pageOf(i + 1, 1)}"><span>${AR(i + 1)}. ${c[0]}</span><small>ص ${AR(pageOf(i + 1, 1))}</small></button>`).join('') + '</div>';
+        if (t === 's') {
+          // فهرس السور: بحث بالاسم أو الرقم، ومكية/مدنية وعدد الآيات، والسورة الحالية مميَّزة
+          const curS = versesOf(page)[0][0];
+          body.innerHTML = `<input id="ixQ" type="search" class="ixq" placeholder="ابحث/ي عن سورة بالاسم أو الرقم" aria-label="بحث في السور" autocomplete="off"><div class="idx" id="ixList">` + M.ch.map((c, i) => `<button data-go="${pageOf(i + 1, 1)}" data-n="${i + 1}" data-name="${c[0]}"${i + 1 === curS ? ' class="cur" aria-current="true"' : ''}><span>${AR(i + 1)}. ${c[0]}<em>${c[2] === 'm' ? 'مكية' : 'مدنية'} · ${AR(c[1])} آية</em></span><small>ص ${AR(pageOf(i + 1, 1))}</small></button>`).join('') + '</div>';
+          const norm = (x) => String(x).replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/^ال/, '').trim();
+          const toEn = (x) => String(x).replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+          const q = body.querySelector('#ixQ');
+          q.addEventListener('input', () => { const v = norm(toEn(q.value)); body.querySelectorAll('#ixList button').forEach((b) => { b.hidden = !!v && !(/^\d+$/.test(v) ? b.dataset.n === v : norm(b.dataset.name).includes(v)); }); });
+          setTimeout(() => { const c = body.querySelector('.cur'), l = body.querySelector('#ixList'); if (c && l) l.scrollTop = c.offsetTop - l.offsetTop - l.clientHeight / 2 + c.offsetHeight / 2; }, 30);
+        }
         if (t === 'j') body.innerHTML = '<div class="idx">' + M.juz.map((p, i) => `<button data-go="${pageOf(p[0], p[1])}"><span>الجزء ${AR(i + 1)}</span><small>${M.ch[p[0] - 1][0]} ${AR(p[1])}</small></button>`).join('') + '</div>';
         if (t === 'g') body.innerHTML = `<div class="f"><label for="gp">رقم الصفحة (١–٦٠٤)</label><input id="gp" type="number" min="1" max="604" inputmode="numeric" value="${page}">
           <div class="row2"><div><label for="gs">السورة</label><select id="gs">${M.ch.map((c, i) => `<option value="${i + 1}">${AR(i + 1)}. ${c[0]}</option>`).join('')}</select></div><div><label for="ga">الآية</label><input id="ga" type="number" min="1" inputmode="numeric" value="1"></div></div></div>
