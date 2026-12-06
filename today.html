@@ -346,7 +346,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
     const doneToday = w.last === todayStr();
     $('wirdRange').innerHTML = doneToday
       ? `<b>أحسنت${P.gender === 'f' ? 'ِ' : ''}، أتممت${P.gender === 'f' ? 'ِ' : ''} وردك اليوم ✓</b><span class="muted">وردك القادم: من صفحة ${ar(from)}${to > from ? ' إلى ' + ar(to) : ''}</span>`
-      : `<span class="muted">وردك اليوم</span><b>${to > from ? `من صفحة ${ar(from)} إلى صفحة ${ar(to)}` : `صفحة ${ar(from)}`}</b><a href="https://maimoonah.com/mushaf.html?p=${MNWirdPage(from)}" style="color:#86661B;font-weight:800;font-size:14px">افتح/ي المصحف على هذه الصفحة ‹</a>`.replace('افتح/ي', G('افتح', 'افتحي'));
+      : `<span class="muted">وردك اليوم</span><b>${to > from ? `من صفحة ${ar(from)} إلى صفحة ${ar(to)}` : `صفحة ${ar(from)}`}</b><a href="mushaf.html?p=${MNWirdPage(from)}" style="color:#86661B;font-weight:800;font-size:14px">افتح/ي المصحف على هذه الصفحة ‹</a>`.replace('افتح/ي', G('افتح', 'افتحي'));
     $('wirdDone').textContent = doneToday ? 'تراجع: لم أُتمّه بعد' : `قرأتُ وردي اليوم ✓`;
     $('wirdDone').className = doneToday ? 'btn ghost block' : 'btn block';
     // السلسلة تنقطع إن مضى يوم كامل دون قراءة

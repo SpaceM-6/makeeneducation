@@ -222,7 +222,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
   const $ = (id) => document.getElementById(id);
   const AUDIO_TB = ['microphone', 'hangup', 'chat', 'raisehand', 'participants-pane', 'settings', 'fullscreen'];
   const qs = new URLSearchParams(location.search), SUB = qs.get('sub') || '', INVITE = (qs.get('invite') || '').replace(/[^A-Za-z0-9_-]/g, ''), MODE = INVITE || qs.get('mode') === 'audio' ? 'audio' : 'video';
-  const MUSHAF = 'https://maimoonah.com/mushaf.html';
+  const MUSHAF = 'mushaf.html'; // مصحف مكين على دومينها
   let API = null, ADMIN = false, R = null, JOINED = 0, VIEW = 'call', HOME = 'student.html', LEAVING = false;
   const esc2 = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   function state(h) { $('meet').innerHTML = `<div class="box" style="margin-top:10vh">${h}</div>`; }
@@ -386,8 +386,8 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
       showBrowse('mushaf'); $('cbTxt').textContent = 'جارٍ الحفظ…';
       await new Promise((ok) => {
         const t = setTimeout(ok, 12000);
-        window.addEventListener('message', function h(e) { if (e.origin === 'https://maimoonah.com' && e.data && e.data.mk === 'snaps-done') { clearTimeout(t); window.removeEventListener('message', h); ok(); } });
-        try { m.contentWindow.postMessage({ mk: 'call-end' }, 'https://maimoonah.com'); } catch (e) { ok(); }
+        window.addEventListener('message', function h(e) { if (e.origin === location.origin && e.data && e.data.mk === 'snaps-done') { clearTimeout(t); window.removeEventListener('message', h); ok(); } });
+        try { m.contentWindow.postMessage({ mk: 'call-end' }, location.origin); } catch (e) { ok(); }
       });
     }
     location.href = HOME;

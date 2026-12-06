@@ -265,7 +265,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
       <h2>روابط سريعة</h2>
       <div class="row-btns" style="margin-top:10px;">
         <a class="btn" href="messages.html?site=makeen">مراسلة إدارة مكين</a>
-        <a class="btn ghost" href="https://maimoonah.com/mushaf.html">المصحف</a>
+        <a class="btn ghost" href="mushaf.html">المصحف</a>
         <a class="btn ghost" href="https://maimoonah.com/library.html">مكتبتي (الكتب والتفسير)</a>
         <a class="btn ghost" id="waLink" target="_blank" rel="noopener" href="https://wa.me/201013356935">التواصل عبر الواتساب</a>
       </div>
@@ -278,7 +278,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
 <script src="https://maimoonah.com/js/pwlogin.js?v=9"></script>
 <script src="https://maimoonah.com/js/catalog.js"></script>
 <script src="https://maimoonah.com/js/call.js?v=3"></script>
-<script src="https://maimoonah.com/js/lesson-snaps.js?v=1"></script>
+<script src="https://maimoonah.com/js/lesson-snaps.js?v=2"></script>
 <script>
   if (!window.supabase) { document.querySelector('main').innerHTML = '<div class="card" style="text-align:center;padding:24px;">تعذّر الاتصال بالخادم. تأكد/ي من اتصالك بالإنترنت، ثم حدّث الصفحة.</div>'; throw new Error('supabase not loaded'); }
   const sb = MN.sb();
@@ -358,14 +358,14 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
   const rng = (f, t) => { if (!f) return '—'; if (!t || t === f) return posLabel(f); const [s1] = f.split(':'), [s2, a2] = t.split(':'); return s1 === s2 ? posLabel(f) + '–' + AR(a2) : posLabel(f) + ' إلى ' + posLabel(t); };
   function lessonsHtml(s) {
     const L = s.lessons || [];
-    let h = `<h3 id="lessons">الحلقة والمصحف</h3><div class="row-btns" style="margin:6px 0"><a class="btn gold" href="https://maimoonah.com/mushaf.html?sub=${s.id}${L[0] && L[0].stop_at ? '&at=' + L[0].stop_at : ''}">📖 افتح المصحف للحلقة</a></div>`;
+    let h = `<h3 id="lessons">الحلقة والمصحف</h3><div class="row-btns" style="margin:6px 0"><a class="btn gold" href="mushaf.html?sub=${s.id}${L[0] && L[0].stop_at ? '&at=' + L[0].stop_at : ''}">📖 افتح المصحف للحلقة</a></div>`;
     if (!L.length) return h + `<p style="margin:4px 0;color:var(--brown)">بعد أول حصة يظهر هنا ما أخذته، وواجبك، وأين توقفتما.</p>` + `<div data-snaps="${s.id}"></div>`;
     const x = L[0];
     h += `<div class="facts">
       <div class="fact"><small>آخر حصة</small><b>${arDate(x.day)}</b></div>
       ${x.taken_from ? `<div class="fact"><small>ما أخذناه</small><b>${rng(x.taken_from, x.taken_to)}</b></div>` : ''}
-      ${x.stop_at ? `<div class="fact"><small>توقفنا عند</small><b><a href="https://maimoonah.com/mushaf.html?sub=${s.id}&at=${x.stop_at}" style="color:inherit">${posLabel(x.stop_at)}</a></b></div>` : ''}
-      ${x.hw_from ? `<div class="fact" style="background:#FFF7E0;border-color:#F3D37A"><small>الواجب (${esc(x.hw_kind || '')})</small><b><a href="https://maimoonah.com/mushaf.html?sub=${s.id}&at=${x.hw_from}" style="color:inherit">${rng(x.hw_from, x.hw_to)}</a></b></div>` : ''}
+      ${x.stop_at ? `<div class="fact"><small>توقفنا عند</small><b><a href="mushaf.html?sub=${s.id}&at=${x.stop_at}" style="color:inherit">${posLabel(x.stop_at)}</a></b></div>` : ''}
+      ${x.hw_from ? `<div class="fact" style="background:#FFF7E0;border-color:#F3D37A"><small>الواجب (${esc(x.hw_kind || '')})</small><b><a href="mushaf.html?sub=${s.id}&at=${x.hw_from}" style="color:inherit">${rng(x.hw_from, x.hw_to)}</a></b></div>` : ''}
       ${x.grade ? `<div class="fact"><small>التقدير</small><b>${esc(x.grade)}</b></div>` : ''}</div>`;
     if (x.summary) h += `<div class="fact" style="margin-top:8px"><small>ملخص الدرس</small><b style="white-space:pre-wrap;font-weight:600">${esc(x.summary)}</b></div>`;
     if (x.question) h += `<div class="fact" style="margin-top:8px;background:#EEF2FF;border-color:#A5B4FC"><small>❓ سؤال اليوم</small><b>${esc(x.question)}</b></div>`;

@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script> if (window.top !== window.self && !(function(){var a=location.ancestorOrigins,r=/^https:\/\/(www\.)?(makeeneducation|maimoonah)\.com$/;if(a&&a.length){for(var i=0;i<a.length;i++)if(!r.test(a[i]))return false;return true}return r.test((document.referrer.match(/^https:\/\/[^/]+/)||[''])[0])})()) { try { window.top.location = window.self.location; } catch (e) { document.documentElement.style.display = 'none'; } }</script>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://maimoonah.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المصحف | شركة مكين</title>
+<link rel="canonical" href="https://makeeneducation.com/mushaf.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="شركة مكين"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="المصحف | شركة مكين"><meta property="og:description" content="شركة مكين للاستشارات والتدريب والتعليم: برامج القرآن الكريم وعلومه والعلوم الشرعية واللغة العربية عن بُعد."><meta property="og:image" content="https://makeeneducation.com/icons/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MakeenEducation"><script src="pwa.js?v=3" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#12355B">
+<style>
+  @font-face { font-family:'Amiri Quran'; src:url('fonts/AmiriQuran.woff') format('woff'); font-display:block; }
+  :root { --navy:#12355B; --gold:#C9A66B; --gold2:#A8822F; --ink:#1F1A10; --brown:#6B5320; --line:#DCC79A; --cream:#FBF6EA; --paper:#FFFBF1; --fs:26px;
+    --hw:rgba(201,166,107,.55); --taken:rgba(134,239,172,.38); --pick:rgba(18,53,91,.16); }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  html, body { height:100%; overflow-x:clip; }
+  body { margin:0; background:#EFE6D6; color:var(--ink); font-family:Cairo, Tahoma, sans-serif; display:flex; flex-direction:column; }
+  header { background:var(--navy); border-bottom:3px solid var(--gold); padding:6px 12px; display:flex; align-items:center; gap:8px; flex:0 0 auto; color:#fff; }
+  header a.home { color:var(--gold); text-decoration:none; font-weight:800; white-space:nowrap; }
+  header .ttl { flex:1; min-width:0; text-align:center; line-height:1.3; }
+  header .ttl b { color:var(--gold); display:block; font-size:15px; } header .ttl small { color:#CBD5E1; font-size:12px; }
+  header button { background:none; border:1px solid rgba(201,166,107,.6); color:var(--gold); border-radius:10px; padding:5px 9px; font:800 13px Cairo, Tahoma, sans-serif; cursor:pointer; white-space:nowrap; }
+  .banner { flex:0 0 auto; background:#FFF7E0; border-bottom:1px solid var(--line); padding:6px 12px; font-size:13.5px; color:#5A3E00; display:flex; gap:6px 12px; flex-wrap:wrap; align-items:center; }
+  .banner b { color:var(--navy); } .banner button { background:var(--navy); color:var(--on-navy,var(--gold)); border:0; border-radius:999px; padding:2px 10px; font:700 12.5px Cairo, Tahoma, sans-serif; cursor:pointer; }
+  .banner select { font:inherit; font-size:13px; border:1px solid var(--line); border-radius:8px; padding:1px 4px; max-width:60vw; }
+  .stage { flex:1; min-height:0; overflow-y:auto; padding:12px; touch-action:pan-y; }
+  .page { max-width:640px; margin:0 auto; background:var(--paper); border:1px solid #E2D2AA; border-radius:6px; box-shadow:0 2px 0 #E2D2AA, 0 6px 22px rgba(60,40,0,.12); padding:16px 18px 10px; position:relative; }
+  .page::before { content:''; position:absolute; inset:6px; border:1.5px solid rgba(168,130,47,.35); border-radius:4px; pointer-events:none; }
+  .txt { font-family:'Amiri Quran', 'Amiri', serif; font-size:var(--fs); line-height:2.15; text-align:justify; text-align-last:center; color:var(--ink); word-spacing:1px; }
+  .v { cursor:pointer; border-radius:6px; padding:0 1px; -webkit-box-decoration-break:clone; box-decoration-break:clone; transition:background .15s; }
+  .v:focus-visible { outline:2px solid var(--navy); }
+  .v.hw { background:var(--hw); } .v.taken { background:var(--taken); } .v.sel { background:var(--pick); } .v.flash { background:rgba(201,166,107,.9); }
+  .v.stop { box-shadow:inset 0 -3px 0 #B91C1C; }
+  .pin { font-family:Cairo, Tahoma, sans-serif; font-size:11px; font-weight:800; background:#B91C1C; color:#fff; border-radius:999px; padding:0 7px; vertical-align:super; margin:0 2px; white-space:nowrap; }
+  .pin.hwp { background:var(--gold2); }
+  .sh { margin:12px 0 6px; border:1.5px solid var(--gold2); border-radius:8px; background:linear-gradient(90deg,#FBF1D6,#FFF8E6,#FBF1D6); text-align:center; padding:4px; position:relative; }
+  .sh b { font-family:'Amiri Quran', 'Amiri', serif; font-size:22px; color:var(--navy); font-weight:400; }
+  .sh small { position:absolute; top:50%; transform:translateY(-50%); font-size:11.5px; color:var(--brown); } .sh small.r { right:10px; } .sh small.l { left:10px; }
+  .bsm { text-align:center; font-family:'Amiri Quran', 'Amiri', serif; font-size:calc(var(--fs) * .95); color:var(--ink); margin:0 0 4px; }
+  .pno { text-align:center; font-size:13px; color:var(--brown); margin-top:6px; font-variant-numeric:tabular-nums; }
+  .nav { flex:0 0 auto; display:flex; gap:8px; align-items:center; padding:6px 10px; padding-bottom:max(6px, env(safe-area-inset-bottom, 0px)); background:rgba(255,253,248,.98); border-top:1px solid var(--line); }
+  .nav button { background:#fff; border:1.5px solid var(--navy); color:var(--navy); border-radius:999px; padding:7px 12px; font:800 14px Cairo, Tahoma, sans-serif; cursor:pointer; white-space:nowrap; }
+  .nav button.p { background:var(--navy); color:var(--on-navy,var(--gold)); }
+  .nav .mid { flex:1; display:flex; gap:6px; justify-content:center; }
+  .sheet { position:fixed; inset:0; z-index:50; background:rgba(18,53,91,.4); display:flex; align-items:flex-end; justify-content:center; }
+  .sheet > div { background:#FFFDF8; border:1.5px solid var(--gold); border-radius:18px 18px 0 0; width:100%; max-width:640px; max-height:86vh; overflow:auto; padding:14px 16px; padding-bottom:max(14px, env(safe-area-inset-bottom, 0px)); }
+  .sheet h3 { margin:0 0 6px; color:var(--navy); font-size:17px; }
+  .acts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+  .acts button { border:1.5px solid var(--line); background:#fff; color:var(--navy); border-radius:12px; padding:10px 8px; font:800 14px Cairo, Tahoma, sans-serif; cursor:pointer; text-align:center; }
+  .acts button.pri { background:var(--navy); color:var(--on-navy,var(--gold)); border-color:var(--navy); }
+  .tabs { display:flex; gap:4px; background:#fff; border:1px solid var(--line); border-radius:999px; padding:3px; margin-bottom:8px; }
+  .tabs button { flex:1; border:0; background:none; border-radius:999px; padding:7px; font:800 14px Cairo, Tahoma, sans-serif; color:var(--navy); cursor:pointer; }
+  .tabs button[aria-selected=true] { background:var(--navy); color:var(--on-navy,var(--gold)); }
+  .idx { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:6px; }
+  .idx button { display:flex; justify-content:space-between; gap:6px; border:1px solid #E8DCC0; background:var(--cream); border-radius:10px; padding:7px 10px; font:700 14px Cairo, Tahoma, sans-serif; color:var(--navy); cursor:pointer; text-align:right; }
+  .idx button small { color:var(--brown); font-weight:600; }
+  input, select, textarea { font:inherit; }
+  .f label { display:block; font-weight:800; color:var(--navy); font-size:13.5px; margin:8px 0 3px; }
+  .f select, .f input, .f textarea { width:100%; padding:8px 10px; border:1.5px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); }
+  .f textarea { min-height:60px; resize:vertical; }
+  .pick { display:flex; gap:6px; align-items:center; }
+  .pick output { flex:1; min-width:0; background:var(--cream); border:1px dashed var(--line); border-radius:10px; padding:7px 10px; font-weight:700; color:var(--navy); min-height:38px; }
+  .pick button { border:1.5px solid var(--navy); background:#fff; color:var(--navy); border-radius:10px; padding:6px 10px; font:800 13px Cairo, Tahoma, sans-serif; cursor:pointer; white-space:nowrap; }
+  .pick button.on { background:var(--navy); color:var(--on-navy,var(--gold)); }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .lesson { position:fixed; left:0; right:0; bottom:0; z-index:40; background:#FFFDF8; border-top:2px solid var(--gold); box-shadow:0 -10px 30px rgba(0,0,0,.18); max-height:62vh; overflow:auto; padding:10px 14px; padding-bottom:max(10px, env(safe-area-inset-bottom, 0px)); }
+  .lesson .hd { display:flex; align-items:center; justify-content:space-between; gap:8px; position:sticky; top:-10px; background:#FFFDF8; padding:4px 0; z-index:1; }
+  .lesson .hd b { color:var(--navy); }
+  .lesson .hd button { background:none; border:0; font-size:20px; color:var(--brown); cursor:pointer; }
+  .picking { position:fixed; top:70px; left:50%; transform:translateX(-50%); z-index:45; background:var(--navy); color:var(--on-navy,var(--gold)); border-radius:999px; padding:6px 14px; font-weight:800; font-size:14px; box-shadow:0 6px 20px rgba(0,0,0,.25); }
+  .save { width:100%; margin-top:10px; background:var(--navy); color:var(--on-navy,var(--gold)); border:0; border-radius:999px; padding:11px; font:800 16px Cairo, Tahoma, sans-serif; cursor:pointer; }
+  .msgline { font-size:13.5px; margin-top:6px; color:#166534; min-height:1em; }
+  .loading { text-align:center; padding:40px; color:var(--brown); }
+  /* أدوات المعلم/ة أثناء المكالمة: ألوان وإشارات وملاحظات تظهر للطرف الآخر مباشرة */
+  .w { border-radius:4px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+  .mk-c-y { background:rgba(250,204,21,.55) !important; } .mk-c-g { background:rgba(74,222,128,.5) !important; } .mk-c-r { background:rgba(248,113,113,.5) !important; } .mk-c-b { background:rgba(96,165,250,.45) !important; }
+  .mk-u { text-decoration:underline; text-decoration-color:#DC2626; text-decoration-thickness:2px; text-underline-offset:6px; }
+  .mk-m { font-family:Cairo, Tahoma, sans-serif; font-size:13px; font-weight:800; vertical-align:super; margin:0 1px; line-height:1; }
+  .mk-m.ok { color:#15803D; } .mk-m.no { color:#DC2626; } .mk-m.wa { color:#B45309; } .mk-m.st { color:#CA8A04; }
+  .mk-n { font-family:Cairo, Tahoma, sans-serif; font-size:12px; font-weight:800; background:#12355B; color:#F3D37A; border-radius:999px; padding:0 7px; vertical-align:super; margin:0 2px; cursor:pointer; white-space:nowrap; }
+  .tools { flex:0 0 auto; display:flex; gap:5px; align-items:center; overflow-x:auto; padding:6px 8px; background:#FFFDF8; border-bottom:1px solid var(--line); scrollbar-width:none; }
+  .tools::-webkit-scrollbar { display:none; }
+  .tools button { flex:0 0 auto; min-width:36px; height:36px; border:1.5px solid var(--line); background:#fff; border-radius:10px; font:800 14px Cairo, Tahoma, sans-serif; color:var(--navy); cursor:pointer; padding:0 8px; }
+  .tools button.on { border-color:var(--navy); box-shadow:0 0 0 2px var(--navy) inset; background:#EEF2FF; }
+  .tools .sw { width:36px; padding:0; } .tools .sw i { display:block; width:20px; height:20px; margin:auto; border-radius:50%; }
+  .tools .sep { flex:0 0 1px; height:24px; background:var(--line); }
+  .tools .live { font-size:12px; color:#166534; font-weight:800; white-space:nowrap; padding:0 4px; }
+  .follow { position:fixed; bottom:70px; left:50%; transform:translateX(-50%); z-index:45; background:#166534; color:#fff; border:0; border-radius:999px; padding:8px 16px; font:800 14px Cairo, Tahoma, sans-serif; box-shadow:0 6px 20px rgba(0,0,0,.25); cursor:pointer; }
+  @media (min-width:700px) { :root { --fs:29px; } }
+</style>
+<script src="https://maimoonah.com/js/night.js?v=1"></script>
+</head>
+<body data-app-bar>
+<header>
+  <a class="home" data-back href="index.html">→</a>
+  <div class="ttl"><b id="hSurah">المصحف</b><small id="hInfo"></small></div>
+  <button type="button" id="btnIdx">الفهرس</button>
+  <button type="button" id="btnLesson" hidden>الحلقة</button>
+</header>
+<div class="banner" id="banner" hidden></div>
+<div class="tools" id="tools" hidden></div>
+<div class="stage" id="stage"><div class="loading">جارٍ فتح المصحف…</div></div>
+<div class="nav">
+  <button type="button" id="next" aria-label="الصفحة التالية">‹ التالية</button>
+  <div class="mid"><button type="button" id="fsDown" aria-label="تصغير الخط">أ−</button><button type="button" id="bm" aria-label="علامة">🔖</button><button type="button" id="fsUp" aria-label="تكبير الخط">أ+</button></div>
+  <button type="button" id="prev" aria-label="الصفحة السابقة">السابقة ›</button>
+</div>
+<div class="picking" id="picking" hidden></div>
+<div class="lesson" id="lesson" hidden></div>
+
+<script src="https://maimoonah.com/js/vendor/supabase-2.45.4.js"></script>
+<script src="https://maimoonah.com/js/sb.js?v=d130"></script>
+<script src="https://maimoonah.com/js/mfa.js"></script>
+<script>window.MN_CFG={site:"makeen",base:"https://maimoonah.com",app:"تطبيق MakeenEducation",icon:"assets/makeen-logo.jpeg",badge:"assets/makeen-logo.jpeg",today:"today.html",my:"my.html",logo:"#mk-no-header-flag"};</script>
+<script src="https://maimoonah.com/js/app.js?v=2026112606"></script>
+<script src="https://maimoonah.com/js/items.js?v=7"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const AR = (n) => String(n).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const LS = { get: (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  const P = (window.MNApp && MNApp.profile()) || {};
+  const G = (m, f) => P.gender === 'f' ? f : P.gender === 'm' ? m : m + '/ي';
+  let MK = {}, CALL = { on: false, edit: false, sub: '', day: '', follow: true, leader: 0 };
+  let Q = null, M = null, page = 1, ADMIN = false, sb = null, SUBS = [], CUR = null, HL = { hw: null, taken: null, stop: null }, PICK = null, FORM = {};
+  const pos = (s, a) => s + ':' + a;
+  const parse = (p) => { if (!p) return null; const [s, a] = String(p).split(':').map(Number); return s && a ? { s, a } : null; };
+  const cmp = (x, y) => x.s - y.s || x.a - y.a;
+  const label = (p) => { const x = parse(p); return x ? `${M.ch[x.s - 1][0]} ${AR(x.a)}` : '—'; };
+  const rangeLabel = (f, t) => { const a = parse(f), b = parse(t); if (!a) return '—'; if (!b || cmp(a, b) === 0) return label(f); return a.s === b.s ? `${M.ch[a.s - 1][0]} ${AR(a.a)}–${AR(b.a)}` : `${label(f)} إلى ${label(t)}`; };
+  function pageOf(s, a) { let lo = 0, hi = M.pages.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; const p = M.pages[mid]; if (p[0] < s || (p[0] === s && p[1] <= a)) lo = mid; else hi = mid - 1; } return lo + 1; }
+  function juzOf(s, a) { let j = 1; M.juz.forEach((p, i) => { if (p[0] < s || (p[0] === s && p[1] <= a)) j = i + 1; }); return j; }
+  function versesOf(pg) {
+    const [s0, a0] = M.pages[pg - 1], nx = M.pages[pg] || [115, 1], out = [];
+    for (let s = s0, a = a0; s < nx[0] || (s === nx[0] && a < nx[1]);) { out.push([s, a]); a++; if (a > M.ch[s - 1][1]) { s++; a = 1; if (s > 114) break; } }
+    return out;
+  }
+  function inRange(s, a, r) { if (!r) return false; const f = parse(r[0]), t = parse(r[1] || r[0]); if (!f || !t) return false; const x = { s, a }; return cmp(x, f) >= 0 && cmp(x, t) <= 0; }
+
+  // صفحة المصحف بصيغة HTML (للعرض، ولالتقاط صورة الصفحة بعد المكالمة)، مع الألوان والإشارات والملاحظات المسجّلة عليها
+  const SYM = { ok: '✓', no: '✗', wa: '⚠', st: '⭐' };
+  const symHtml = (m) => m && SYM[m] ? `<span class="mk-m ${m}">${SYM[m]}</span>` : '';
+  function pageHtml(pg, marks, flash) {
+    const vs = versesOf(pg); marks = marks || {};
+    let h = '<div class="page"><div class="txt">';
+    vs.forEach(([s, a]) => {
+      if (a === 1) {
+        const c = M.ch[s - 1];
+        h += `</div><div class="sh"><small class="r">${c[2] === 'm' ? 'مكية' : 'مدنية'}</small><b>سورة ${c[0]}</b><small class="l">آياتها ${AR(c[1])}</small></div>`;
+        if (s !== 1 && s !== 9) h += '<div class="bsm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>';
+        h += '<div class="txt">';
+      }
+      const p = pos(s, a), rec = marks[p] || null;
+      const cls = ['v']; if (inRange(s, a, HL.hw)) cls.push('hw'); if (inRange(s, a, HL.taken)) cls.push('taken');
+      if (HL.stop && HL.stop === p) cls.push('stop');
+      if (PICK && PICK.sel && PICK.sel === p) cls.push('sel');
+      if (flash && flash === p) cls.push('flash');
+      if (rec && rec.c) cls.push('mk-c-' + rec.c);
+      if (rec && rec.u) cls.push('mk-u');
+      const words = Q[s - 1][a - 1].split(' ');
+      const wh = words.map((w, i) => { const wr = rec && rec.w && rec.w[i]; return `<span class="w${wr && wr.c ? ' mk-c-' + wr.c : ''}${wr && wr.u ? ' mk-u' : ''}" data-i="${i}">${esc(w)}</span>${wr ? symHtml(wr.m) : ''}`; }).join(' ');
+      h += `<span class="${cls.join(' ')}" data-p="${p}" tabindex="0">${wh} ۝${AR(a)}</span>`;
+      if (rec) h += symHtml(rec.m) + (rec.n ? `<span class="mk-n" data-note="${p}">📝 ملاحظة</span>` : '');
+      if (HL.stop === p) h += '<span class="pin">توقفنا هنا</span>';
+      if (HL.hw && HL.hw[0] === p) h += '<span class="pin hwp">بداية الواجب</span>';
+      h += ' ';
+    });
+    h += `</div><div class="pno">${AR(pg)}</div></div>`;
+    return h.replace(/<div class="txt"><\/div>/g, '');
+  }
+  function render(flash) {
+    const vs = versesOf(page);
+    const [s0, a0] = vs[0];
+    $('hSurah').textContent = 'سورة ' + M.ch[s0 - 1][0];
+    $('hInfo').textContent = `الجزء ${AR(juzOf(s0, a0))} · صفحة ${AR(page)}`;
+    const keepScroll = render._keep; render._keep = false; const st = $('stage').scrollTop;
+    $('stage').innerHTML = pageHtml(page, MK[page], flash);
+    $('stage').scrollTop = keepScroll ? st : 0;
+    LS.set('mn_mushaf_page', page);
+    $('bm').textContent = (LS.get('mn_mushaf_bm', 0) === page) ? '🔖✓' : '🔖';
+    if (flash) setTimeout(() => { const el = document.querySelector(`.v[data-p="${flash}"]`); if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => el.classList.remove('flash'), 1800); } }, 60);
+    try { history.replaceState(null, '', '?p=' + page + (CALL.on ? '&sub=' + encodeURIComponent(CALL.sub) + '&call=1' : '') + location.hash); } catch (e) {}
+    if (CALL.on) callPageChanged();
+  }
+  function go(p, flash, fromSync) { page = Math.max(1, Math.min(604, p)); if (CALL.on && !CALL.edit && !fromSync && page !== CALL.leader) CALL.follow = false; render(flash); followBtn(); }
+  function goPos(p) { const x = parse(p); if (x) go(pageOf(x.s, x.a), p); }
+  $('next').onclick = () => go(page + 1); $('prev').onclick = () => go(page - 1);
+  let tx = null, ty = null;
+  $('stage').addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  $('stage').addEventListener('touchend', (e) => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null; if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) go(page + (dx > 0 ? 1 : -1)); });
+  document.addEventListener('keydown', (e) => { if (e.target.closest('input,textarea,select')) return; if (e.key === 'ArrowLeft') go(page + 1); if (e.key === 'ArrowRight') go(page - 1); });
+  const setFs = (d) => { const v = Math.max(18, Math.min(44, (LS.get('mn_mushaf_fs', 0) || parseInt(getComputedStyle(document.documentElement).getPropertyValue('--fs'))) + d)); LS.set('mn_mushaf_fs', v); document.documentElement.style.setProperty('--fs', v + 'px'); };
+  $('fsUp').onclick = () => setFs(2); $('fsDown').onclick = () => setFs(-2);
+  if (LS.get('mn_mushaf_fs', 0)) document.documentElement.style.setProperty('--fs', LS.get('mn_mushaf_fs', 0) + 'px');
+  $('bm').onclick = () => { const cur = LS.get('mn_mushaf_bm', 0); if (cur === page) { LS.set('mn_mushaf_bm', 0); MNItems.toast('أُزيلت العلامة'); } else { LS.set('mn_mushaf_bm', page); MNItems.toast('وُضعت علامة على صفحة ' + AR(page) + ' ✓'); } render(); };
+
+  // ===== الفهرس =====
+  function sheet(html, onReady) {
+    const d = document.createElement('div'); d.className = 'sheet'; d.innerHTML = '<div>' + html + '</div>';
+    const close = () => d.remove(); d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-x]')) close(); });
+    document.body.appendChild(d); if (onReady) onReady(d, close); return close;
+  }
+  $('btnIdx').onclick = () => {
+    const bmp = LS.get('mn_mushaf_bm', 0);
+    sheet(`<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="s">السور</button><button role="tab" aria-selected="false" data-tab="j">الأجزاء</button><button role="tab" aria-selected="false" data-tab="g">انتقال</button></div><div id="ixBody"></div>`, (d, close) => {
+      const body = d.querySelector('#ixBody');
+      const show = (t) => {
+        d.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === t));
+        if (t === 's') body.innerHTML = '<div class="idx">' + M.ch.map((c, i) => `<button data-go="${pageOf(i + 1, 1)}"><span>${AR(i + 1)}. ${c[0]}</span><small>ص ${AR(pageOf(i + 1, 1))}</small></button>`).join('') + '</div>';
+        if (t === 'j') body.innerHTML = '<div class="idx">' + M.juz.map((p, i) => `<button data-go="${pageOf(p[0], p[1])}"><span>الجزء ${AR(i + 1)}</span><small>${M.ch[p[0] - 1][0]} ${AR(p[1])}</small></button>`).join('') + '</div>';
+        if (t === 'g') body.innerHTML = `<div class="f"><label for="gp">رقم الصفحة (١–٦٠٤)</label><input id="gp" type="number" min="1" max="604" inputmode="numeric" value="${page}">
+          <div class="row2"><div><label for="gs">السورة</label><select id="gs">${M.ch.map((c, i) => `<option value="${i + 1}">${AR(i + 1)}. ${c[0]}</option>`).join('')}</select></div><div><label for="ga">الآية</label><input id="ga" type="number" min="1" inputmode="numeric" value="1"></div></div></div>
+          <div class="acts"><button class="pri" data-gopage>اذهب إلى الصفحة</button><button data-goaya>اذهب إلى الآية</button>${bmp ? `<button data-go="${bmp}" style="grid-column:1/-1">🔖 علامتي: صفحة ${AR(bmp)}</button>` : ''}</div>`;
+      };
+      d.addEventListener('click', (e) => {
+        const tb = e.target.closest('[data-tab]'); if (tb) return show(tb.dataset.tab);
+        const g = e.target.closest('[data-go]'); if (g) { close(); go(Number(g.dataset.go)); }
+        if (e.target.closest('[data-gopage]')) { close(); go(Number(d.querySelector('#gp').value) || 1); }
+        if (e.target.closest('[data-goaya]')) { const s = Number(d.querySelector('#gs').value), a = Math.max(1, Math.min(M.ch[s - 1][1], Number(d.querySelector('#ga').value) || 1)); close(); goPos(pos(s, a)); }
+      });
+      show('s');
+    });
+  };
+
+  // ===== الضغط على آية =====
+  $('stage').addEventListener('click', (e) => {
+    const nb = e.target.closest('.mk-n'); if (nb) { showNote(nb.dataset.note); return; }
+    if (CALL.edit && TOOL && !PICK) { applyTool(e.target); return; }
+    const v = e.target.closest('.v'); if (!v) return;
+    const p = v.dataset.p;
+    if (PICK) { pickDone(p); return; }
+    const x = parse(p), txt = Q[x.s - 1][x.a - 1];
+    const lessonBtns = ADMIN && CUR ? `<button class="pri" data-a="lesson">تسجيل في الحلقة</button>` : '';
+    sheet(`<h3>${label(p)}</h3><div style="font-family:'Amiri Quran',serif;font-size:21px;line-height:2;color:var(--navy);max-height:26vh;overflow:auto">${esc(txt)} ۝${AR(x.a)}</div>
+      <div class="acts">${lessonBtns}<button data-a="save">حفظ مع ملاحظة</button><button data-a="share">مشاركة الآية</button><button data-a="copy">نسخ الآية</button><button data-a="bm">علامة على هذه الصفحة</button><button data-x>إغلاق</button></div>`, (d, close) => {
+      d.addEventListener('click', (ev) => {
+        const a = ev.target.closest('[data-a]'); if (!a) return;
+        const it = { key: 'ayah:' + p, type: 'quote', title: 'سورة ' + label(p), url: '/mushaf.html?p=' + page };
+        const full = '﴿' + txt + '﴾ [' + label(p) + ']';
+        if (a.dataset.a === 'save') { close(); MNItems.openSave(it, full); }
+        if (a.dataset.a === 'share') { close(); MNItems.share({ key: it.key, title: full, url: it.url }); }
+        if (a.dataset.a === 'copy') { try { navigator.clipboard.writeText(full).then(() => MNItems.toast('نُسخت الآية ✓')); } catch (x) {} close(); }
+        if (a.dataset.a === 'bm') { LS.set('mn_mushaf_bm', page); close(); render(); MNItems.toast('وُضعت العلامة ✓'); }
+        if (a.dataset.a === 'lesson') { close(); openLesson(p); }
+      });
+    });
+  });
+
+  // ===== الطالب: واجبه وأين توقفنا =====
+  function latestLesson(s) { return (s.lessons || [])[0] || null; }
+  function studentBanner() {
+    const subs = SUBS.filter((s) => (s.lessons || []).length);
+    if (!subs.length) return;
+    CUR = CUR && subs.includes(CUR) ? CUR : subs[0];
+    const L = latestLesson(CUR);
+    HL = { hw: L.hw_from ? [L.hw_from, L.hw_to || L.hw_from] : null, taken: L.taken_from ? [L.taken_from, L.taken_to || L.taken_from] : null, stop: L.stop_at || null };
+    const b = $('banner'); b.hidden = false;
+    b.innerHTML = (subs.length > 1 ? `<select id="subSel" aria-label="البرنامج">${subs.map((s, i) => `<option value="${i}" ${s === CUR ? 'selected' : ''}>${esc(s.program)}</option>`).join('')}</select>` : '') +
+      `<span>آخر حصة ${esc(L.day)}:</span>` +
+      (L.taken_from ? `<span>أخذنا <b>${rangeLabel(L.taken_from, L.taken_to)}</b></span>` : '') +
+      (L.hw_from ? `<span>${esc(L.hw_kind || 'الواجب')}: <b>${rangeLabel(L.hw_from, L.hw_to)}</b> <button data-goto="${L.hw_from}">افتح</button></span>` : '') +
+      (L.stop_at ? `<span>توقفنا عند <b>${label(L.stop_at)}</b> <button data-goto="${L.stop_at}">افتح</button></span>` : '');
+    b.onclick = (e) => { const g = e.target.closest('[data-goto]'); if (g) goPos(g.dataset.goto); };
+    const ss = $('subSel'); if (ss) ss.onchange = () => { CUR = subs[Number(ss.value)]; studentBanner(); render(); };
+  }
+
+  // ===== المعلمة: تسجيل الحلقة =====
+  const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
+  const KINDS = ['حفظ', 'مراجعة', 'تلاوة وتصحيح', 'تجويد', 'تثبيت وسرد', 'تدبر وتفسير'];
+  const GRADES = ['ممتاز', 'جيد جدًا', 'جيد', 'يحتاج مراجعة'];
+  async function loadAdminSubs() {
+    const [a, b] = await Promise.all([sb.from('subscriptions').select('id,name,program,email,status,ends_on').eq('status', 'active').order('name'), sb.from('lessons').select('*').order('day', { ascending: false }).limit(2000)]);
+    if (a.error) { MNItems.toast('تعذّر تحميل الطلاب'); return; }
+    const les = {}; (b.data || []).forEach((l) => (les[l.sub_id] = les[l.sub_id] || []).push(l));
+    SUBS = (a.data || []).map((s) => ({ ...s, lessons: les[s.id] || [] }));
+  }
+  async function loadTeacherSubs() {
+    try {
+      const { data, error } = await sb.rpc('teacher_dashboard');
+      if (error || !data || data.error || !Array.isArray(data.students)) return false;
+      SUBS = data.students.filter((x) => x.status === 'active').map((x) => ({ id: x.sub_id, name: x.first_name, program: x.program, status: x.status, lessons: x.lessons || [] }));
+      return true;
+    } catch (e) { return false; }
+  }
+  function fieldPick(key, lbl) { return `<label>${lbl}</label><div class="pick"><output id="o-${key}">${FORM[key] ? label(FORM[key]) : '—'}</output><button type="button" data-pick="${key}">من المصحف</button>${FORM[key] ? `<button type="button" data-clr="${key}" aria-label="مسح">✕</button>` : ''}</div>`; }
+  function lessonPanel() {
+    const L = $('lesson'); L.hidden = false;
+    const prev = CUR ? (CUR.lessons || []).find((l) => l.day !== FORM.day) : null;
+    L.innerHTML = `<div class="hd"><b>تسجيل الحلقة</b><button type="button" data-close aria-label="إغلاق">✕</button></div>
+      <div class="f">
+        <div class="row2"><div><label for="lSub">الطالب/ة</label><select id="lSub"><option value="">— اختاري —</option>${SUBS.map((s) => `<option value="${s.id}" ${CUR && CUR.id === s.id ? 'selected' : ''}>${esc(s.name)} · ${esc(s.program)}</option>`).join('')}</select></div>
+        <div><label for="lDay">التاريخ</label><input type="date" id="lDay" value="${FORM.day || today()}"></div></div>
+        ${prev ? `<p style="margin:6px 0 0;font-size:13.5px;color:var(--brown)">الحصة السابقة (${esc(prev.day)}): توقفنا عند <b>${label(prev.stop_at)}</b>${prev.hw_from ? ` · الواجب ${esc(prev.hw_kind || '')} <b>${rangeLabel(prev.hw_from, prev.hw_to)}</b>` : ''} ${prev.stop_at ? `<button type="button" class="pick" style="display:inline" data-goto="${prev.stop_at}">افتح</button>` : ''}</p>` : ''}
+        <div class="row2"><div>${fieldPick('taken_from', 'أخذنا اليوم من')}</div><div>${fieldPick('taken_to', 'إلى')}</div></div>
+        ${fieldPick('stop_at', 'توقفنا عند')}
+        <div class="row2"><div>${fieldPick('hw_from', 'الواجب من')}</div><div>${fieldPick('hw_to', 'إلى')}</div></div>
+        <div class="row2"><div><label for="lKind">نوع الواجب</label><select id="lKind">${KINDS.map((k) => `<option ${FORM.hw_kind === k ? 'selected' : ''}>${k}</option>`).join('')}</select></div>
+        <div><label for="lGrade">التقدير</label><select id="lGrade"><option value="">—</option>${GRADES.map((k) => `<option ${FORM.grade === k ? 'selected' : ''}>${k}</option>`).join('')}</select></div></div>
+        <label for="lSummary">ملخص محتوى الدرس</label><textarea id="lSummary" placeholder="مثال: أحكام النون الساكنة والتنوين، مع تطبيق على سورة الملك">${esc(FORM.summary || '')}</textarea>
+        <label for="lQuestion">سؤال للطالب/ة من النصاب الذي درسه</label><div style="display:flex;gap:6px"><input id="lQuestion" style="flex:1" placeholder="يُكتب تلقائيًا من النصاب عند الحفظ، أو اكتب/ي سؤالك" value="${esc(FORM.question || '')}"><button type="button" id="lAutoQ" title="سؤال تلقائي من النصاب" style="white-space:nowrap">🎲 سؤال تلقائي</button></div>
+        <label for="lNotes">ملاحظات للطالب/ة</label><textarea id="lNotes" placeholder="مثال: أحسنتِ في المدود، وانتبهي لمخرج الضاد">${esc(FORM.notes || '')}</textarea>
+        <label style="display:flex;gap:6px;align-items:center;font-weight:700"><input type="checkbox" id="lNotify" ${FORM.notify === false ? '' : 'checked'} style="width:auto"> إرسال إشعار بالواجب للطالب/ة</label>
+      </div>
+      <button type="button" class="save" id="lSave">حفظ الحصة</button><div class="msgline" id="lMsg"></div>`;
+    L.querySelector('[data-close]').onclick = () => { L.hidden = true; PICK = null; $('picking').hidden = true; };
+    L.querySelector('#lSub').onchange = (e) => { CUR = SUBS.find((s) => s.id === e.target.value) || null; loadForm(); lessonPanel(); refreshHL(); };
+    L.querySelector('#lDay').onchange = (e) => { FORM.day = e.target.value; loadForm(true); lessonPanel(); refreshHL(); };
+    ['lKind', 'lGrade', 'lNotes', 'lSummary', 'lQuestion'].forEach((id) => L.querySelector('#' + id).addEventListener('input', (e) => { FORM[{ lKind: 'hw_kind', lGrade: 'grade', lNotes: 'notes', lSummary: 'summary', lQuestion: 'question' }[id]] = e.target.value; }));
+    L.querySelector('#lNotify').onchange = (e) => { FORM.notify = e.target.checked; };
+    L.querySelectorAll('[data-pick]').forEach((b) => b.onclick = () => startPick(b.dataset.pick));
+    L.querySelectorAll('[data-clr]').forEach((b) => b.onclick = () => { FORM[b.dataset.clr] = null; lessonPanel(); refreshHL(); });
+    L.querySelectorAll('[data-goto]').forEach((b) => b.onclick = () => goPos(b.dataset.goto));
+    L.querySelector('#lSave').onclick = saveLesson;
+    L.querySelector('#lAutoQ').onclick = () => { const q = autoQuestion(); if (!q) { $('lMsg').style.color = '#B45309'; $('lMsg').textContent = 'حدّد/ي أولًا ما أخذناه اليوم أو الواجب من المصحف.'; return; } FORM.question = q; L.querySelector('#lQuestion').value = q; };
+  }
+  function loadForm(keepDay) {
+    const qd = new URLSearchParams(location.search).get('day');
+    const day = keepDay ? FORM.day : (qd && /^\d{4}-\d{2}-\d{2}$/.test(qd) ? qd : today());
+    const ex = CUR ? (CUR.lessons || []).find((l) => l.day === day) : null;
+    FORM = ex ? { ...ex, notify: false } : { day, hw_kind: 'حفظ', notify: true };
+    FORM.day = day;
+  }
+  function refreshHL() {
+    HL = { hw: FORM.hw_from ? [FORM.hw_from, FORM.hw_to || FORM.hw_from] : null, taken: FORM.taken_from ? [FORM.taken_from, FORM.taken_to || FORM.taken_from] : null, stop: FORM.stop_at || null };
+    render();
+  }
+  const PICK_TXT = { taken_from: 'المسي الآية التي بدأنا منها اليوم', taken_to: 'المسي آخر آية أخذناها', stop_at: 'المسي الآية التي توقفنا عندها', hw_from: 'المسي أول آية في الواجب', hw_to: 'المسي آخر آية في الواجب' };
+  function startPick(key) { PICK = { key }; $('lesson').hidden = true; const pk = $('picking'); pk.hidden = false; pk.textContent = PICK_TXT[key] + ' ↓'; }
+  function pickDone(p) {
+    const k = PICK.key; FORM[k] = p; PICK = null; $('picking').hidden = true;
+    if (k === 'taken_to' && !FORM.stop_at) FORM.stop_at = p;
+    if (k === 'taken_from' && !FORM.taken_to) FORM.taken_to = p;
+    if (k === 'hw_from' && !FORM.hw_to) FORM.hw_to = p;
+    if (k === 'hw_to' && !FORM.hw_from) FORM.hw_from = p;
+    if (k === 'taken_to' && !FORM.taken_from) FORM.taken_from = p;
+    if (k === 'taken_to' && FORM.taken_from && cmp(parse(p), parse(FORM.taken_from)) < 0) [FORM.taken_from, FORM.taken_to] = [p, FORM.taken_from];
+    if (k === 'hw_to' && FORM.hw_from && cmp(parse(p), parse(FORM.hw_from)) < 0) [FORM.hw_from, FORM.hw_to] = [p, FORM.hw_from];
+    refreshHL(); lessonPanel();
+  }
+  function openLesson(p) {
+    if (!CUR) { lessonPanel(); return; }
+    if (p) { if (!FORM.taken_from) FORM.taken_from = p; else if (!FORM.taken_to) FORM.taken_to = p; else FORM.stop_at = p; refreshHL(); }
+    lessonPanel();
+  }
+  // سؤال تلقائي من النصاب المدروس: إكمال آية مختارة عشوائيًا من الآيات التي أُخذت (النص منقول من المصحف كما هو)
+  function rangeAyat(from, to) {
+    const a = parse(from), b = parse(to || from); if (!a || !b) return [];
+    const out = []; let s = a.s, n = a.a;
+    for (let i = 0; i < 700; i++) { out.push({ s, a: n }); if (s === b.s && n === b.a) break; n++; if (n > Q[s - 1].length) { s++; n = 1; if (s > 114) break; } }
+    return out;
+  }
+  function autoQuestion() {
+    const list = FORM.taken_from ? rangeAyat(FORM.taken_from, FORM.taken_to) : FORM.hw_from ? rangeAyat(FORM.hw_from, FORM.hw_to) : FORM.stop_at ? rangeAyat(FORM.stop_at) : [];
+    const ok = list.filter((x) => Q[x.s - 1][x.a - 1].split(/\s+/).length >= 6);
+    const pick = (ok.length ? ok : list)[Math.floor(Math.random() * (ok.length || list.length))]; if (!pick) return '';
+    const words = Q[pick.s - 1][pick.a - 1].split(/\s+/);
+    const head = words.slice(0, Math.min(4, Math.max(2, words.length - 2))).join(' ');
+    const kinds = [
+      () => `أكمل/ي الآية: «${head} …» ثم اذكر/ي اسم السورة ورقم الآية.`,
+      () => `أكمل/ي من حفظك: «${head} …»، واذكر/ي حكمًا تجويديًا في الآية مع موضعه.`,
+      () => `ما الآية التي تلي قوله تعالى: «${words.join(' ')}» في سورة ${M.ch[pick.s - 1][0]}؟`
+    ];
+    if (pick.a >= Q[pick.s - 1].length) kinds.pop();
+    return kinds[Math.floor(Math.random() * kinds.length)]();
+  }
+  async function saveLesson() {
+    if (!CUR) { $('lMsg').style.color = '#B91C1C'; $('lMsg').textContent = 'اختاري الطالب/ة أولًا.'; return; }
+    const b = $('lSave'); b.disabled = true; $('lMsg').textContent = 'جارٍ الحفظ…'; $('lMsg').style.color = '#166534';
+    if (!FORM.question) { const q = autoQuestion(); if (q) { FORM.question = q; const qi = document.getElementById('lQuestion'); if (qi) qi.value = q; } }
+    const payload = { sub_id: CUR.id, day: FORM.day, taken_from: FORM.taken_from || '', taken_to: FORM.taken_to || '', hw_from: FORM.hw_from || '', hw_to: FORM.hw_to || '', hw_kind: FORM.hw_kind || '', stop_at: FORM.stop_at || '', grade: FORM.grade || '', notes: FORM.notes || '', summary: FORM.summary || '', question: FORM.question || '', notify: FORM.notify === false ? 'false' : 'true', hw_label: FORM.hw_from ? (FORM.hw_kind || '') + ' ' + rangeLabel(FORM.hw_from, FORM.hw_to) : '' };
+    const { error } = await sb.rpc('save_lesson', { p: payload });
+    b.disabled = false;
+    if (error) { $('lMsg').style.color = '#B91C1C'; $('lMsg').textContent = 'تعذّر الحفظ: ' + error.message; return; }
+    $('lMsg').textContent = 'حُفظت الحصة ✓ وتظهر الآن في لوحة الطالب/ة' + (FORM.notify === false ? '.' : '، ووصلها إشعار بالواجب.');
+    await loadAdminSubs(); CUR = SUBS.find((s) => s.id === CUR.id) || CUR; FORM.notify = false;
+  }
+
+
+  // ===== المكالمة: أدوات المعلم/ة (ألوان وإشارات وملاحظات) تظهر للطالب/ة مباشرة، ولقطة الصفحة تُحفظ بعد المكالمة =====
+  let TOOL = null, SCOPE = 'w', CH = null, SNAP_T = null;
+  const COLORS = [['y', '#FACC15', 'أصفر'], ['g', '#4ADE80', 'أخضر'], ['r', '#F87171', 'أحمر'], ['b', '#60A5FA', 'أزرق']];
+  const mkKey = () => 'mn_mk_' + CALL.sub + '_' + CALL.day;
+  function toolsBar() {
+    const t = $('tools'); t.hidden = false;
+    if (!CALL.edit) { t.innerHTML = '<span class="live">🔴 مباشر: ترى/ين ما يحدّده المعلم/ة على المصحف</span>'; return; }
+    const b = (id, html, lbl) => `<button type="button" data-t="${id}" aria-label="${lbl}" title="${lbl}" class="${TOOL === id ? 'on' : ''}${/^c:/.test(id) ? ' sw' : ''}">${html}</button>`;
+    t.innerHTML = b('', '✋', 'إيقاف الأدوات (التصفح العادي)') + '<span class="sep"></span>' +
+      COLORS.map(([k, c, n]) => b('c:' + k, `<i style="background:${c}"></i>`, 'تلوين ' + n)).join('') + b('u', '〰', 'خط تحت') + '<span class="sep"></span>' +
+      b('m:ok', '✓', 'إشارة صح') + b('m:no', '✗', 'إشارة خطأ') + b('m:wa', '⚠', 'تنبيه') + b('m:st', '⭐', 'نجمة') + b('n', '📝', 'ملاحظة على الآية') + b('e', '🧽', 'ممحاة') + '<span class="sep"></span>' +
+      `<button type="button" data-scope aria-label="النطاق">${SCOPE === 'w' ? 'كلمة' : 'آية'}</button><button type="button" data-clear aria-label="مسح علامات الصفحة" title="مسح علامات الصفحة">🗑</button><button type="button" data-snap aria-label="حفظ لقطة الصفحة الآن" title="حفظ لقطة الصفحة الآن">📸</button><span class="live" id="liveMsg"></span>`;
+  }
+  $('tools').addEventListener('click', async (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-t')) { TOOL = b.dataset.t || null; if (TOOL === 'n') SCOPE = 'a'; toolsBar(); liveMsg(TOOL ? (SCOPE === 'w' ? 'المس/ي الكلمة' : 'المس/ي الآية') : ''); return; }
+    if (b.hasAttribute('data-scope')) { SCOPE = SCOPE === 'w' ? 'a' : 'w'; toolsBar(); return; }
+    if (b.hasAttribute('data-clear')) { if (!MK[page] || !Object.keys(MK[page]).length) return; if (!confirm('مسح كل الألوان والإشارات من هذه الصفحة؟')) return; delete MK[page]; changed(); return; }
+    if (b.hasAttribute('data-snap')) { b.disabled = true; liveMsg('جارٍ الحفظ…'); const r = await saveSnaps([page]); b.disabled = false; liveMsg(r.ok ? 'حُفظت اللقطة ✓' : r.msg); }
+  });
+  function liveMsg(t) { const m = $('liveMsg'); if (m) m.textContent = t || ''; }
+  function applyTool(target) {
+    const v = target.closest && target.closest('.v'); if (!v) return;
+    const p = v.dataset.p, w = target.closest('.w'), wi = w ? Number(w.dataset.i) : -1;
+    const pg = (MK[page] = MK[page] || {}), rec = pg[p] || {};
+    const onWord = SCOPE === 'w' && wi >= 0 && TOOL !== 'n';
+    const tgt = onWord ? ((rec.w = rec.w || {})[wi] = (rec.w || {})[wi] || {}) : rec;
+    if (TOOL === 'e') { if (onWord) delete rec.w[wi]; else { delete rec.c; delete rec.u; delete rec.m; delete rec.w; } }
+    else if (TOOL === 'u') { tgt.u = !tgt.u; if (!tgt.u) delete tgt.u; }
+    else if (TOOL.startsWith('c:')) { const c = TOOL.slice(2); if (tgt.c === c) delete tgt.c; else tgt.c = c; }
+    else if (TOOL.startsWith('m:')) { const m = TOOL.slice(2); if (tgt.m === m) delete tgt.m; else tgt.m = m; }
+    else if (TOOL === 'n') { editNote(p); return; }
+    if (rec.w) { Object.keys(rec.w).forEach((k) => { if (!Object.keys(rec.w[k]).length) delete rec.w[k]; }); if (!Object.keys(rec.w).length) delete rec.w; }
+    if (Object.keys(rec).length) pg[p] = rec; else delete pg[p];
+    if (!Object.keys(pg).length) delete MK[page];
+    changed();
+  }
+  function editNote(p) {
+    const cur = ((MK[page] || {})[p] || {}).n || '';
+    sheet(`<h3>📝 ملاحظة على ${label(p)}</h3><div class="f"><textarea id="nTxt" maxlength="400" placeholder="مثال: انتبه/ي لمدّ الألف هنا">${esc(cur)}</textarea></div><div class="acts"><button class="pri" data-ok>حفظ</button><button data-x>إلغاء</button></div>`, (d, close) => {
+      const ta = d.querySelector('#nTxt'); setTimeout(() => ta.focus(), 50);
+      d.querySelector('[data-ok]').onclick = () => {
+        const t = ta.value.trim(), pg = (MK[page] = MK[page] || {}), rec = pg[p] || {};
+        if (t) rec.n = t; else delete rec.n;
+        if (Object.keys(rec).length) pg[p] = rec; else delete pg[p];
+        if (!Object.keys(pg).length) delete MK[page];
+        close(); changed();
+      };
+    });
+  }
+  function showNote(p) {
+    const n = ((MK[page] || {})[p] || {}).n; if (!n) return;
+    sheet(`<h3>📝 ملاحظة على ${label(p)}</h3><p style="white-space:pre-wrap;line-height:1.9;font-size:16px;margin:0">${esc(n)}</p><div class="acts">${CALL.edit ? '<button data-edit>تعديل</button>' : ''}<button data-x>إغلاق</button></div>`, (d, close) => {
+      const ed = d.querySelector('[data-edit]'); if (ed) ed.onclick = () => { close(); editNote(p); };
+    });
+  }
+  // كل تغيير: يُرسم، ويُحفظ على الجهاز، ويُرسل للطرف الآخر، وتُحفظ لقطة الصفحة بعد ٢٥ ثانية من آخر تعديل
+  function changed() {
+    render._keep = true; render();
+    LS.set(mkKey(), MK);
+    send('state', { page, marks: MK[page] || {} });
+    const pend = LS.get('mn_mk_pend', {}); const k = CALL.sub + '|' + CALL.day; pend[k] = Array.from(new Set([...(pend[k] || []), page])); LS.set('mn_mk_pend', pend);
+    clearTimeout(SNAP_T); SNAP_T = setTimeout(() => saveSnaps(), 25000);
+  }
+  function send(event, payload) { try { if (CH) CH.send({ type: 'broadcast', event, payload }); } catch (e) {} }
+  function callPageChanged() { if (CALL.edit) send('page', { page }); }
+  function followBtn() {
+    let b = document.getElementById('followBtn');
+    const need = CALL.on && !CALL.edit && !CALL.follow && CALL.leader && CALL.leader !== page;
+    if (!need) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement('button'); b.id = 'followBtn'; b.className = 'follow'; b.type = 'button'; b.textContent = '🔗 العودة إلى صفحة المعلم/ة'; b.onclick = () => { CALL.follow = true; go(CALL.leader, null, true); }; document.body.appendChild(b); }
+  }
+  function setupCall(sub, edit) {
+    CALL.on = true; CALL.edit = edit; CALL.sub = sub; CALL.day = today();
+    if (edit) { MK = LS.get(mkKey(), {}) || {}; }
+    toolsBar(); $('btnLesson').hidden = true;
+    CH = sb.channel('mkmush-' + sub, { config: { broadcast: { self: false } } });
+    CH.on('broadcast', { event: 'state' }, (m) => { if (CALL.edit) return; const d = m.payload || {}; if (!d.page) return; MK[d.page] = d.marks || {}; CALL.leader = d.page; if (CALL.follow && page !== d.page) go(d.page, null, true); else if (page === d.page) { render._keep = true; render(); } followBtn(); })
+      .on('broadcast', { event: 'all' }, (m) => { if (CALL.edit) return; const d = m.payload || {}; MK = d.marks || {}; CALL.leader = d.page || CALL.leader; if (CALL.follow && d.page) go(d.page, null, true); else { render._keep = true; render(); } followBtn(); })
+      .on('broadcast', { event: 'page' }, (m) => { if (CALL.edit) return; const d = m.payload || {}; if (!d.page) return; CALL.leader = d.page; if (CALL.follow) go(d.page, null, true); followBtn(); })
+      .on('broadcast', { event: 'hello' }, () => { if (CALL.edit) send('all', { page, marks: MK }); })
+      .subscribe((st) => { if (st !== 'SUBSCRIBED') return; if (CALL.edit) send('all', { page, marks: MK }); else send('hello', {}); });
+    render._keep = true; render();
+    if (edit) saveSnaps(); // ما بقي من لقطات لم تُحفظ سابقًا
+  }
+  // نهاية المكالمة: الغلاف يطلب حفظ اللقطات، ثم يُخبَر بالانتهاء
+  window.addEventListener('message', async (e) => {
+    if (!/^https:\/\/(www\.)?(makeeneducation|maimoonah)\.com$/.test(e.origin) || !e.data || e.data.mk !== 'call-end') return;
+    clearTimeout(SNAP_T);
+    try { if (CALL.edit) await saveSnaps(); } catch (x) {}
+    try { e.source.postMessage({ mk: 'snaps-done' }, e.origin); } catch (x) {}
+  });
+
+  // ===== لقطة صفحة المصحف كما تظهر بألوانها وإشاراتها (صورة PNG) =====
+  let FONT64 = null;
+  async function fontData() {
+    if (FONT64) return FONT64;
+    const b = await fetch('fonts/AmiriQuran.woff').then((r) => r.blob());
+    FONT64 = await new Promise((ok, bad) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = bad; fr.readAsDataURL(b); });
+    return FONT64;
+  }
+  async function snapPng(pg) {
+    const W = 760;
+    const css = Array.from(document.querySelectorAll('style')).map((x) => x.textContent).join('\n').replace(/url\('\/?fonts\/AmiriQuran\.woff'\)/g, "url('" + await fontData() + "')");
+    const vs = versesOf(pg), sName = M.ch[vs[0][0] - 1][0];
+    const holder = document.createElement('div');
+    holder.style.cssText = 'position:fixed;left:-10000px;top:0;width:' + W + 'px;background:#EFE6D6;padding:14px;direction:rtl;font-family:Cairo,Tahoma,sans-serif';
+    holder.innerHTML = `<div style="text-align:center;color:#12355B;font-weight:800;font-size:15px;margin:0 0 8px">سورة ${esc(sName)} · صفحة ${AR(pg)} · حلقة ${esc(CALL.day)}</div>` + pageHtml(pg, MK[pg]);
+    holder.querySelectorAll('.page').forEach((x) => { x.style.maxWidth = 'none'; });
+    document.body.appendChild(holder);
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const H = Math.ceil(holder.getBoundingClientRect().height);
+    holder.style.position = 'static'; holder.style.left = '0';
+    const xml = new XMLSerializer().serializeToString(holder);
+    holder.remove();
+    const fs = getComputedStyle(document.documentElement).getPropertyValue('--fs');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W + 28}" height="${H}"><foreignObject x="0" y="0" width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" dir="rtl" style="--fs:${fs || '26px'}"><style><![CDATA[${css.replace(/\]\]>/g, '')}]]></style>${xml}</div></foreignObject></svg>`;
+    const img = new Image(); img.decoding = 'sync';
+    await new Promise((ok, bad) => { img.onload = ok; img.onerror = () => bad(new Error('svg')); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+    const k = 2, cv = document.createElement('canvas'); cv.width = (W + 28) * k; cv.height = H * k;
+    const g = cv.getContext('2d'); g.fillStyle = '#EFE6D6'; g.fillRect(0, 0, cv.width, cv.height); g.scale(k, k); g.drawImage(img, 0, 0);
+    return await new Promise((ok, bad) => { try { cv.toBlob((b) => b ? ok(b) : bad(new Error('blob')), 'image/png'); } catch (e) { bad(e); } });
+  }
+  let saving = null;
+  async function saveSnaps(only) {
+    if (!CALL.edit || !sb) return { ok: false, msg: '' };
+    if (saving) await saving.catch(() => {});
+    const run = (async () => {
+      const k = CALL.sub + '|' + CALL.day, pend = LS.get('mn_mk_pend', {});
+      const pages = Array.from(new Set([...(pend[k] || []), ...(only || [])]));
+      let ok = true, msg = '';
+      for (const pg of pages) {
+        const marks = MK[pg] || {};
+        let path = '';
+        if (Object.keys(marks).length) {
+          try {
+            const blob = await snapPng(pg);
+            path = CALL.sub + '/' + CALL.day + '/p' + pg + '.png';
+            const up = await sb.storage.from('lesson-snaps').upload(path, blob, { upsert: true, contentType: 'image/png', cacheControl: '60' });
+            if (up.error) { path = ''; ok = false; msg = 'تعذّر رفع صورة الصفحة: ' + up.error.message; }
+          } catch (e) { path = ''; }
+        }
+        const r = await sb.rpc('add_lesson_snap', { p_sub: CALL.sub, p_day: CALL.day, p_page: pg, p_path: path, p_marks: Object.keys(marks).length ? marks : null });
+        if (r.error || !/^(ok|removed)$/.test(r.data || '')) { ok = false; msg = msg || 'تعذّر الحفظ: ' + ((r.error && r.error.message) || r.data); console.error('add_lesson_snap', r.error || r.data); continue; }
+        const p2 = LS.get('mn_mk_pend', {}); p2[k] = (p2[k] || []).filter((x) => x !== pg); if (!p2[k].length) delete p2[k]; LS.set('mn_mk_pend', p2);
+      }
+      return { ok, msg };
+    })();
+    saving = run; const res = await run; saving = null; return res;
+  }
+  // عرض صفحة محفوظة من حلقة سابقة بألوانها (من لوحة الطالب أو المعلم)
+  async function openSaved(sub, day, pg) {
+    const r = await sb.rpc('lesson_snaps_of', { p_sub: sub });
+    const x = (r.data || []).find((y) => y.day === day && y.page === pg);
+    if (!x) { MNItems.toast('لم تُحفظ علامات لهذه الصفحة'); return; }
+    MK = { [pg]: x.marks || {} }; go(pg, null, true);
+    const b = $('banner'); b.hidden = false; b.innerHTML = `<span>📸 علامات حلقة <b>${esc(day)}</b> على صفحة ${AR(pg)}</span>`;
+  }
+
+  async function boot() {
+    if (window.top !== window.self) { document.querySelector('header a.home').hidden = true; }
+    try {
+      [Q, M] = await Promise.all([fetch('data/quran-uthmani.json').then((r) => r.json()), fetch('data/quran-meta.json').then((r) => r.json())]);
+    } catch (e) { $('stage').innerHTML = '<div class="loading">تعذّر فتح المصحف. تأكد/ي من الاتصال بالإنترنت ثم حدّث/ي الصفحة.</div>'; return; }
+    try { await document.fonts.load("26px 'Amiri Quran'"); } catch (e) {}
+    const qs = new URLSearchParams(location.search);
+    const startAt = qs.get('at');
+    page = Number(qs.get('p')) || LS.get('mn_mushaf_page', 1) || 1;
+    if (startAt && parse(startAt)) { const x = parse(startAt); page = pageOf(x.s, x.a); }
+    render(startAt || null);
+    if (window.supabase) {
+      sb = MN.sb();
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) {
+        ADMIN = (session.user.email || '').toLowerCase() === MN.ADMIN_EMAIL;
+        if (ADMIN) {
+          await MNMfa.ensure(sb);
+          $('btnLesson').hidden = false;
+          await loadAdminSubs();
+          const sid = qs.get('sub'); if (sid) CUR = SUBS.find((s) => s.id === sid) || null;
+          loadForm(); if (CUR && qs.get('lesson') !== null) lessonPanel();
+          $('btnLesson').onclick = () => { if ($('lesson').hidden) lessonPanel(); else $('lesson').hidden = true; };
+          if (qs.get('call') !== null && sid) setupCall(sid, true);
+        } else if (await loadTeacherSubs()) {
+          // المعلم/ة المباشر/ة: يسجّل حصص طلابه فقط
+          ADMIN = true; $('btnLesson').hidden = false;
+          const sid = qs.get('sub'); if (sid) CUR = SUBS.find((s) => s.id === sid) || null;
+          loadForm(); if (CUR && qs.get('lesson') !== null) lessonPanel();
+          $('btnLesson').onclick = () => { if ($('lesson').hidden) lessonPanel(); else $('lesson').hidden = true; };
+          if (qs.get('call') !== null && sid && SUBS.some((x) => x.id === sid)) setupCall(sid, true);
+        } else {
+          const { data } = await sb.rpc('my_subscriptions');
+          SUBS = Array.isArray(data) ? data : [];
+          const sid = qs.get('sub'); if (sid) CUR = SUBS.find((s) => s.id === sid) || null;
+          studentBanner(); render(startAt || null);
+          if (qs.get('call') !== null && sid && CUR) setupCall(sid, false);
+        }
+        const sd = qs.get('snapday'), ssub = qs.get('sub');
+        if (sd && /^\d{4}-\d{2}-\d{2}$/.test(sd) && ssub && !CALL.on) openSaved(ssub, sd, Number(qs.get('p')) || page);
+      }
+    }
+  }
+  boot();
+</script>
+<script>
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-back]');
+    if (!a) return;
+    try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (x) {}
+  });
+</script>
+<script src="https://maimoonah.com/js/track.js?v=1" defer></script>
+</body>
+</html>
