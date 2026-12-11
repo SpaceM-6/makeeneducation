@@ -356,7 +356,8 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
     } catch (e) {}
   }
   function urlFor(key) {
-    if (key === 'mushaf') return OPENC ? MUSHAF + '?open=' + encodeURIComponent(OPENC) + '&call=1' + (HOST ? '&host=1' : '') : MUSHAF + '?sub=' + encodeURIComponent(SUB) + '&call=1';
+    // &u= يضمن أحدث نسخة من المصحف بعد كل تحديث (لا تُعرض نسخة قديمة من ذاكرة المتصفح)
+    if (key === 'mushaf') return (OPENC ? MUSHAF + '?open=' + encodeURIComponent(OPENC) + '&call=1' + (HOST ? '&host=1' : '') : MUSHAF + '?sub=' + encodeURIComponent(SUB) + '&call=1') + '&u=' + Math.floor(Date.now() / 60000);
     if (key === 'lesson') return 'lesson.html?sub=' + encodeURIComponent(SUB);
     return HOME;
   }
