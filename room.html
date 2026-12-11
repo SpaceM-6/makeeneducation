@@ -179,6 +179,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
   #callbar button.ic.muted { background:#FDE68A; color:#7C2D12; border-color:#FDE68A; }
   #callbar button.end { background:#DC2626; border-color:#DC2626; }
   @keyframes cbBlink { 50% { opacity:.25; } }
+  @media (max-width:430px) { #callbar { gap:4px; padding-left:6px; padding-right:6px; } #callbar button.ic { width:32px; height:32px; font-size:15px; } #callbar .cb-main time { font-size:12px; } }
   header .hbtns { display:flex; gap:6px; flex:0 0 auto; }
   @media (max-width:520px) { header .hbtns button { padding:5px 7px; font-size:12px; } }
   .mk-inv { position:fixed; inset:0; z-index:60; background:rgba(11,30,51,.75); display:flex; align-items:center; justify-content:center; padding:16px; }
@@ -198,6 +199,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
   <div class="t"><b id="title">الغرفة الدراسية</b><small id="sub">شركة مكين للاستشارات والتدريب والتعليم</small></div>
   <div class="hbtns">
     <button type="button" id="btnSpk" hidden>🔊 السماعة</button>
+    <button type="button" id="btnApp" hidden>📱 التنقل بين التطبيقات</button>
     <button type="button" id="btnQ" hidden>📖 المصحف</button>
     <button type="button" id="btnL" hidden>📝 الدرس</button>
     <button type="button" id="btnInv" hidden>👥 دعوة</button>
@@ -210,6 +212,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
   <button type="button" class="cb-main" id="cbBack" aria-label="العودة إلى المكالمة"><i></i><span id="cbTxt">المكالمة</span><time id="cbTime"></time></button>
   <button type="button" class="ic" id="cbMic" aria-label="كتم الميكروفون" title="كتم الميكروفون">🎙</button>
   <button type="button" class="ic" id="cbSpk" aria-label="السماعة ومستوى الصوت" title="السماعة" hidden>🔊</button>
+  <button type="button" class="ic" id="cbApp" aria-label="التنقل بين التطبيقات والمكالمة تعمل" title="التنقل بين التطبيقات" hidden>📱</button>
   <button type="button" class="ic" id="cbQ" aria-label="المصحف" title="المصحف" hidden>📖</button>
   <button type="button" class="ic" id="cbL" aria-label="الدرس والواجب" title="الدرس والواجب" hidden>📝</button>
   <button type="button" class="ic" id="cbHome" aria-label="اللوحة" title="اللوحة">🏠</button>
@@ -319,12 +322,13 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
     });
     API.addListener('audioMuteStatusChanged', (e) => { const m = !!(e && e.muted); const b = $('cbMic'); b.classList.toggle('muted', m); b.textContent = m ? '🔇' : '🎙'; b.setAttribute('aria-label', m ? 'تشغيل الميكروفون' : 'كتم الميكروفون'); });
     if ((r.teacher || ADMIN) && SUB) (async () => { try { const { data } = await MN.sb().rpc('teacher_dashboard'); const tid = data && data.teacher && data.teacher.id; if (!tid) return; const ch = MN.sb().channel('mkteacher-' + tid); ch.subscribe((st) => { if (st === 'SUBSCRIBED') ch.track({ sub: SUB, at: Date.now() }); }); } catch (e) {} })();
-    API.addListener('readyToClose', () => finish());
+    API.addListener('readyToClose', () => { if (!MOVED) finish(); });
     $('backA').href = '#'; $('backA').onclick = (e) => { e.preventDefault(); showBrowse('home'); };
     if (!INVITE || OPENC) { $('btnQ').hidden = false; $('cbQ').hidden = false; }
     if (TEACH && SUB) { $('btnL').hidden = false; $('cbL').hidden = false; }
     if (TEACH) $('btnInv').hidden = false;
     $('btnSpk').hidden = false; $('cbSpk').hidden = false;
+    if (PHONE) { $('btnApp').hidden = false; $('cbApp').hidden = false; }
   }
 
   // ===== التنقل أثناء المكالمة: صفحات المنصة والمصحف وصفحة الدرس في إطارات فوق المكالمة =====
@@ -383,6 +387,41 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
     });
   }
   $('btnSpk').onclick = spkModal; $('cbSpk').onclick = spkModal;
+  // ===== التنقل بين تطبيقات الجوال والمكالمة تعمل =====
+  // متصفح الجوال يوقف الميكروفون أو الكاميرا حين يُترك إلى تطبيق آخر (وفي الآيفون دائمًا)، فلا يُضمن بقاء المكالمة فيه؛
+  // لذلك تُنقل المكالمة نفسها (بتذكرة الدخول نفسها) إلى تطبيق Jitsi Meet الذي يعمل في الخلفية وبنافذة صغيرة عائمة،
+  // ويبقى هنا المصحف وصفحة الدرس والعلامات المباشرة كما هي.
+  const PHONE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+  const IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+  let MOVED = false;
+  function appModal() {
+    if (!R || !R.jwt || !R.room) return;
+    const box = document.createElement('div'); box.className = 'mk-inv';
+    box.innerHTML = '<div role="dialog" aria-label="التنقل بين التطبيقات"><h2>📱 التنقل بين التطبيقات والمكالمة تعمل</h2>' +
+      '<p>لتستطيع/ي فتح واتساب أو أي تطبيق آخر دون أن تنقطع المكالمة، تنتقل المكالمة إلى تطبيق <b>Jitsi Meet</b> المجاني، فتبقى شغّالة في الخلفية وفي نافذة صغيرة عائمة.</p>' +
+      '<p style="font-size:13px;color:#6B5B3A">يبقى هنا في الصفحة: المصحف، وصفحة الدرس، والعلامات المباشرة. إن لم يكن التطبيق مثبّتًا يُفتح متجر التطبيقات لتثبيته مرة واحدة، ثم اضغط/ي الزر مرة أخرى.</p>' +
+      '<div class="row"><button type="button" data-go>📱 انقل المكالمة إلى التطبيق</button><button type="button" class="alt" data-x>إلغاء</button></div></div>';
+    document.body.appendChild(box);
+    box.addEventListener('click', (e) => {
+      if (e.target === box || e.target.closest('[data-x]')) { box.remove(); return; }
+      if (!e.target.closest('[data-go]')) return;
+      const path = '8x8.vc/' + R.room + '?jwt=' + encodeURIComponent(R.jwt) + (MODE === 'audio' ? '#config.startWithVideoMuted=true&config.startAudioOnly=true' : '');
+      const store = IOS ? 'https://apps.apple.com/app/jitsi-meet/id1165103905' : 'https://play.google.com/store/apps/details?id=org.jitsi.meet';
+      const url = IOS ? 'org.jitsi.meet://' + path : 'intent://' + path.replace('#', '%23') + '#Intent;scheme=org.jitsi.meet;package=org.jitsi.meet;S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
+      let left = false; const onHide = () => { if (document.hidden) left = true; };
+      document.addEventListener('visibilitychange', onHide);
+      location.href = url;
+      // إن فُتح التطبيق تُغلق المكالمة هنا حتى لا تُسمع مرتين؛ وإن لم يُفتح (غير مثبّت في الآيفون) يُعرض رابط المتجر
+      setTimeout(() => {
+        document.removeEventListener('visibilitychange', onHide);
+        if (!left) { box.querySelector('[role=dialog]').insertAdjacentHTML('beforeend', '<p style="margin-top:10px">لم يُفتح التطبيق؟ <a href="' + store + '" target="_blank" rel="noopener" style="color:#12355B;font-weight:800">ثبّت/ي Jitsi Meet</a> ثم اضغط/ي الزر مرة أخرى.</p>'); return; }
+        box.remove(); MOVED = true;
+        try { API.executeCommand('hangup'); } catch (x) {}
+        setTimeout(() => { $('meet').innerHTML = '<div class="box" style="margin-top:10vh"><h1>📱 المكالمة الآن في تطبيق Jitsi Meet</h1><p>تستطيع/ين التنقل بين تطبيقات الجوال والمكالمة تعمل. المصحف وصفحة الدرس متاحان من الشريط الأخضر في الأعلى.</p><div class="btns"><button onclick="location.reload()">↩ إرجاع المكالمة إلى هذه الصفحة</button></div><p style="font-size:13px;color:#6B5B3A">قبل الإرجاع أغلق/ي المكالمة في التطبيق حتى لا تدخل/ي مرتين.</p></div>'; }, 1200);
+      }, 1800);
+    });
+  }
+  $('btnApp').onclick = appModal; $('cbApp').onclick = appModal;
   $('cbMic').onclick = () => { try { API.executeCommand('toggleAudio'); } catch (e) {} };
   $('cbEnd').onclick = () => { if (!confirmEnd()) return; try { API.executeCommand('hangup'); } catch (e) {} setTimeout(finish, 2500); };
   function confirmEnd() { return window.confirm('إنهاء المكالمة؟'); }
