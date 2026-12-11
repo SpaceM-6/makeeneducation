@@ -203,7 +203,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
   <div class="t"><b id="title">الغرفة الدراسية</b><small id="sub">شركة مكين للاستشارات والتدريب والتعليم</small></div>
   <div class="hbtns">
     <button type="button" id="btnSpk" hidden>🔊 السماعة</button>
-    <button type="button" id="btnApp" hidden title="التنقل بين التطبيقات والمكالمة تعمل">📱 التطبيقات</button>
+    <button type="button" id="btnApp" hidden title="تصغير المكالمة إلى فقاعة والذهاب إلى التطبيقات">📱 التطبيقات</button>
     <button type="button" id="btnQ" hidden>📖 المصحف</button>
     <button type="button" id="btnL" hidden>📝 الدرس</button>
     <button type="button" id="btnInv" hidden>👥 دعوة</button>
@@ -324,7 +324,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
         if (!res.error && res.data === 'ok') { try { localStorage.setItem(k, '1'); } catch (e) {} }
       } catch (e) {}
     });
-    API.addListener('audioMuteStatusChanged', (e) => { const m = !!(e && e.muted); const b = $('cbMic'); b.classList.toggle('muted', m); b.textContent = m ? '🔇' : '🎙'; b.setAttribute('aria-label', m ? 'تشغيل الميكروفون' : 'كتم الميكروفون'); });
+    API.addListener('audioMuteStatusChanged', (e) => { const m = !!(e && e.muted); MICOFF = m; try { navigator.mediaSession && navigator.mediaSession.setMicrophoneActive && navigator.mediaSession.setMicrophoneActive(!m); } catch (x) {} const b = $('cbMic'); b.classList.toggle('muted', m); b.textContent = m ? '🔇' : '🎙'; b.setAttribute('aria-label', m ? 'تشغيل الميكروفون' : 'كتم الميكروفون'); });
     if ((r.teacher || ADMIN) && SUB) (async () => { try { const { data } = await MN.sb().rpc('teacher_dashboard'); const tid = data && data.teacher && data.teacher.id; if (!tid) return; const ch = MN.sb().channel('mkteacher-' + tid); ch.subscribe((st) => { if (st === 'SUBSCRIBED') ch.track({ sub: SUB, at: Date.now() }); }); } catch (e) {} })();
     API.addListener('readyToClose', () => { if (!MOVED) finish(); });
     $('backA').href = '#'; $('backA').onclick = (e) => { e.preventDefault(); showBrowse('home'); };
@@ -392,40 +392,57 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
   }
   $('btnSpk').onclick = spkModal; $('cbSpk').onclick = spkModal;
   // ===== التنقل بين تطبيقات الجوال والمكالمة تعمل =====
-  // متصفح الجوال يوقف الميكروفون أو الكاميرا حين يُترك إلى تطبيق آخر (وفي الآيفون دائمًا)، فلا يُضمن بقاء المكالمة فيه؛
-  // لذلك تُنقل المكالمة نفسها (بتذكرة الدخول نفسها) إلى تطبيق Jitsi Meet الذي يعمل في الخلفية وبنافذة صغيرة عائمة،
-  // ويبقى هنا المصحف وصفحة الدرس والعلامات المباشرة كما هي.
+  // زر «التطبيقات»: تصغير المكالمة إلى فقاعة عائمة (صورة داخل صورة) والذهاب إلى الشاشة الرئيسية مباشرة، والمكالمة مستمرة.
+  // في الفقاعة: حالة المكالمة ومدتها، وكتم الميكروفون وإنهاء المكالمة؛ والضغط عليها يعيد إلى الغرفة.
+  // إن لم يدعم المتصفح الفقاعة تُفتح المكالمة نفسها في تطبيق Jitsi Meet (يعمل في الخلفية) دون أي نافذة.
   const PHONE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
   const IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
-  let MOVED = false;
-  function appModal() {
+  let MOVED = false, PIP = null, MICOFF = false;
+  function openInApp() {
     if (!R || !R.jwt || !R.room) return;
-    const box = document.createElement('div'); box.className = 'mk-inv';
-    box.innerHTML = '<div role="dialog" aria-label="التنقل بين التطبيقات"><h2>📱 التنقل بين التطبيقات والمكالمة تعمل</h2>' +
-      '<p>لتستطيع/ي فتح واتساب أو أي تطبيق آخر دون أن تنقطع المكالمة، تنتقل المكالمة إلى تطبيق <b>Jitsi Meet</b> المجاني، فتبقى شغّالة في الخلفية وفي نافذة صغيرة عائمة.</p>' +
-      '<p style="font-size:13px;color:#6B5B3A">يبقى هنا في الصفحة: المصحف، وصفحة الدرس، والعلامات المباشرة. إن لم يكن التطبيق مثبّتًا يُفتح متجر التطبيقات لتثبيته مرة واحدة، ثم اضغط/ي الزر مرة أخرى.</p>' +
-      '<div class="row"><button type="button" data-go>📱 انقل المكالمة إلى التطبيق</button><button type="button" class="alt" data-x>إلغاء</button></div></div>';
-    document.body.appendChild(box);
-    box.addEventListener('click', (e) => {
-      if (e.target === box || e.target.closest('[data-x]')) { box.remove(); return; }
-      if (!e.target.closest('[data-go]')) return;
-      const path = '8x8.vc/' + R.room + '?jwt=' + encodeURIComponent(R.jwt) + (MODE === 'audio' ? '#config.startWithVideoMuted=true&config.startAudioOnly=true' : '');
-      const store = IOS ? 'https://apps.apple.com/app/jitsi-meet/id1165103905' : 'https://play.google.com/store/apps/details?id=org.jitsi.meet';
-      const url = IOS ? 'org.jitsi.meet://' + path : 'intent://' + path.replace('#', '%23') + '#Intent;scheme=org.jitsi.meet;package=org.jitsi.meet;S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
-      let left = false; const onHide = () => { if (document.hidden) left = true; };
-      document.addEventListener('visibilitychange', onHide);
-      location.href = url;
-      // إن فُتح التطبيق تُغلق المكالمة هنا حتى لا تُسمع مرتين؛ وإن لم يُفتح (غير مثبّت في الآيفون) يُعرض رابط المتجر
-      setTimeout(() => {
-        document.removeEventListener('visibilitychange', onHide);
-        if (!left) { box.querySelector('[role=dialog]').insertAdjacentHTML('beforeend', '<p style="margin-top:10px">لم يُفتح التطبيق؟ <a href="' + store + '" target="_blank" rel="noopener" style="color:#12355B;font-weight:800">ثبّت/ي Jitsi Meet</a> ثم اضغط/ي الزر مرة أخرى.</p>'); return; }
-        box.remove(); MOVED = true;
-        try { API.executeCommand('hangup'); } catch (x) {}
-        setTimeout(() => { $('meet').innerHTML = '<div class="box" style="margin-top:10vh"><h1>📱 المكالمة الآن في تطبيق Jitsi Meet</h1><p>تستطيع/ين التنقل بين تطبيقات الجوال والمكالمة تعمل. المصحف وصفحة الدرس متاحان من الشريط الأخضر في الأعلى.</p><div class="btns"><button onclick="location.reload()">↩ إرجاع المكالمة إلى هذه الصفحة</button></div><p style="font-size:13px;color:#6B5B3A">قبل الإرجاع أغلق/ي المكالمة في التطبيق حتى لا تدخل/ي مرتين.</p></div>'; }, 1200);
-      }, 1800);
-    });
+    const path = '8x8.vc/' + R.room + '?jwt=' + encodeURIComponent(R.jwt) + (MODE === 'audio' ? '#config.startWithVideoMuted=true&config.startAudioOnly=true' : '');
+    const store = IOS ? 'https://apps.apple.com/app/jitsi-meet/id1165103905' : 'https://play.google.com/store/apps/details?id=org.jitsi.meet';
+    let left = false; const onHide = () => { if (document.hidden) left = true; };
+    document.addEventListener('visibilitychange', onHide);
+    location.href = IOS ? 'org.jitsi.meet://' + path : 'intent://' + path.replace('#', '%23') + '#Intent;scheme=org.jitsi.meet;package=org.jitsi.meet;S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
+    setTimeout(() => {
+      document.removeEventListener('visibilitychange', onHide);
+      if (!left) return;
+      MOVED = true; try { API.executeCommand('hangup'); } catch (x) {}
+      setTimeout(() => { $('meet').innerHTML = '<div class="box" style="margin-top:10vh"><h1>📱 المكالمة الآن في تطبيق Jitsi Meet</h1><p>المصحف وصفحة الدرس متاحان من الأزرار في الأعلى.</p><div class="btns"><button onclick="location.reload()">↩ إرجاع المكالمة إلى هذه الصفحة</button></div></div>'; }, 1200);
+    }, 1800);
   }
-  $('btnApp').onclick = appModal; $('cbApp').onclick = appModal;
+  async function bubble() {
+    const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', '');
+    if (!document.pictureInPictureEnabled || !v.requestPictureInPicture || !HTMLCanvasElement.prototype.captureStream) return openInApp();
+    if (document.pictureInPictureElement) { try { await document.exitPictureInPicture(); } catch (e) {} return; }
+    const c = document.createElement('canvas'); c.width = 480; c.height = 270; const g = c.getContext('2d');
+    const draw = () => {
+      const s = JOINED ? Math.floor((Date.now() - JOINED) / 1000) : 0, t = (s >= 3600 ? Math.floor(s / 3600) + ':' : '') + String(Math.floor(s / 60) % 60).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+      const gr = g.createLinearGradient(0, 0, 0, 270); gr.addColorStop(0, '#15803D'); gr.addColorStop(1, '#166534'); g.fillStyle = gr; g.fillRect(0, 0, 480, 270);
+      g.direction = 'rtl'; g.textAlign = 'center'; g.fillStyle = '#fff';
+      g.font = '800 40px Cairo, Tahoma, sans-serif'; g.fillText('📞 المكالمة جارية', 240, 92);
+      g.font = '700 26px Cairo, Tahoma, sans-serif'; g.fillStyle = '#DCFCE7'; g.fillText(String((R && R.title) || 'الغرفة الدراسية').slice(0, 30), 240, 140);
+      g.font = '800 44px Tahoma, sans-serif'; g.fillStyle = '#fff'; g.direction = 'ltr'; g.fillText(t, 240, 200);
+      g.direction = 'rtl'; g.font = '700 22px Cairo, Tahoma, sans-serif'; g.fillStyle = MICOFF ? '#FDE68A' : '#BBF7D0'; g.fillText(MICOFF ? '🔇 الميكروفون مكتوم' : '🎙 الميكروفون يعمل', 240, 245);
+    };
+    draw(); const iv = setInterval(draw, 1000);
+    v.srcObject = c.captureStream(2); v.style.cssText = 'position:fixed;width:2px;height:2px;left:0;bottom:0;opacity:0;pointer-events:none';
+    document.body.appendChild(v);
+    const done = () => { clearInterval(iv); try { v.srcObject.getTracks().forEach((k) => k.stop()); } catch (e) {} v.remove(); PIP = null; };
+    v.addEventListener('leavepictureinpicture', done, { once: true });
+    try {
+      await v.play(); PIP = await v.requestPictureInPicture();
+      // أزرار داخل الفقاعة (حيث يدعمها المتصفح): كتم الميكروفون وإنهاء المكالمة
+      try {
+        const ms = navigator.mediaSession; ms.metadata = new MediaMetadata({ title: 'المكالمة جارية', artist: (R && R.title) || 'الغرفة الدراسية' });
+        ms.setActionHandler('togglemicrophone', () => { try { API.executeCommand('toggleAudio'); } catch (e) {} });
+        ms.setActionHandler('hangup', () => { try { API.executeCommand('hangup'); } catch (e) {} setTimeout(finish, 2500); });
+        if (ms.setMicrophoneActive) ms.setMicrophoneActive(!MICOFF);
+      } catch (e) {}
+    } catch (e) { done(); openInApp(); }
+  }
+  $('btnApp').onclick = bubble; $('cbApp').onclick = bubble;
   $('cbMic').onclick = () => { try { API.executeCommand('toggleAudio'); } catch (e) {} };
   $('cbEnd').onclick = () => { if (!confirmEnd()) return; try { API.executeCommand('hangup'); } catch (e) {} setTimeout(finish, 2500); };
   function confirmEnd() { return window.confirm('إنهاء المكالمة؟'); }
