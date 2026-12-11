@@ -166,6 +166,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
   #frames { position:fixed; inset:0; top:var(--cbh,52px); z-index:20; background:#FFFBF1; display:none; }
   #frames iframe { position:absolute; inset:0; width:100%; height:100%; border:0; background:#FFFBF1; }
   body.browse #frames { display:block; }
+  body.browse #mkDiag { display:none !important; } /* لوحة التشخيص للمشرفة تظهر في شاشة المكالمة فقط، فلا تغطي المصحف وفهرسه */
   body.browse > header { display:none; }
   body.browse #meet { position:fixed; width:2px; height:2px; left:0; bottom:0; opacity:0; pointer-events:none; overflow:hidden; }
   #callbar { position:fixed; top:0; left:0; right:0; z-index:30; height:var(--cbh,52px); background:linear-gradient(180deg,#166534,#15803D); color:#fff; display:none; align-items:center; gap:6px; padding:0 8px; padding-top:env(safe-area-inset-top,0px); box-shadow:0 2px 10px rgba(0,0,0,.25); font-family:Cairo,Tahoma,sans-serif; }
@@ -495,7 +496,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
     const [hd, pl] = r.jwt.split('.').slice(0, 2).map(dec), app = String(r.appId || ''), kid = String(hd.kid || '');
     const ck = (ok, t) => `<li style="color:${ok ? '#166534' : '#B91C1C'}">${ok ? '✓' : '✗'} ${t}</li>`;
     const list = ck(/^vpaas-magic-cookie-[0-9a-f]{20,40}$/.test(app), 'JAAS_APP_ID بالشكل الصحيح') + ck(kid.startsWith(app + '/'), 'JAAS_KID يبدأ بالـ AppID نفسه') + ck(pl.sub === app, 'sub في التذكرة = AppID') + ck(pl.aud === 'jitsi' && pl.iss === 'chat', 'aud و iss صحيحان') + ck(pl.exp * 1000 > Date.now() && pl.nbf * 1000 <= Date.now() + 60000, 'وقت التذكرة صالح') + ck(String(r.room).split('/')[1] === pl.room, 'اسم الغرفة مطابق');
-    const box = document.createElement('details'); const hh = (document.querySelector('header') || { offsetHeight: 60 }).offsetHeight; box.style.cssText = 'position:fixed;top:' + (hh + 6) + 'px;left:8px;max-width:min(92vw,460px);z-index:50;opacity:.95;background:#fff;border:1.5px solid #C9A04A;border-radius:12px;padding:8px 12px;font:13px/1.8 Cairo,Tahoma,sans-serif;color:#12355B;max-height:45vh;overflow:auto';
+    const box = document.createElement('details'); box.id = 'mkDiag'; const hh = (document.querySelector('header') || { offsetHeight: 60 }).offsetHeight; box.style.cssText = 'position:fixed;top:' + (hh + 6) + 'px;left:8px;max-width:min(92vw,460px);z-index:50;opacity:.95;background:#fff;border:1.5px solid #C9A04A;border-radius:12px;padding:8px 12px;font:13px/1.8 Cairo,Tahoma,sans-serif;color:#12355B;max-height:45vh;overflow:auto';
     box.innerHTML = '<summary style="cursor:pointer;font-weight:800;font-size:12.5px">🔧 التشخيص</summary><ul style="margin:6px 0;padding-inline-start:18px">' + list + '</ul><div dir="ltr" style="font-size:12px;word-break:break-all">AppID: ' + esc2(app) + '<br>kid: ' + esc2(kid) + '<br>room: ' + esc2(pl.room) + '</div>';
     document.body.appendChild(box);
   } catch (e) {} }
