@@ -95,6 +95,14 @@
   .tools .sw { width:36px; padding:0; } .tools .sw i { display:block; width:20px; height:20px; margin:auto; border-radius:50%; }
   .tools .sep { flex:0 0 1px; height:24px; background:var(--line); }
   .tools .live { font-size:12px; color:#166534; font-weight:800; white-space:nowrap; padding:0 4px; }
+  /* عدّاد التكرار أثناء المكالمة: ضغطة = تكرار، و↺ للتصفير */
+  .rep { position:fixed; right:12px; bottom:calc(70px + env(safe-area-inset-bottom, 0px)); z-index:44; display:flex; align-items:center; gap:6px; direction:rtl; }
+  .rep .rep-n { min-width:84px; height:52px; border-radius:999px; border:2px solid var(--gold); background:var(--navy); color:#fff; font:800 22px Cairo, Tahoma, sans-serif; display:flex; align-items:center; justify-content:center; gap:6px; padding:0 14px; box-shadow:0 6px 18px rgba(0,0,0,.25); cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; user-select:none; }
+  .rep .rep-n small { font-size:12px; font-weight:700; color:var(--gold); }
+  .rep .rep-n:active { transform:scale(.94); }
+  .rep .rep-n.bump { animation:repBump .25s; }
+  @keyframes repBump { 50% { transform:scale(1.12); } }
+  .rep .rep-z { width:38px; height:38px; border-radius:50%; border:1.5px solid var(--navy); background:#FFFDF8; color:var(--navy); font:800 18px Cairo, Tahoma, sans-serif; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,.18); }
   .follow { position:fixed; bottom:70px; left:50%; transform:translateX(-50%); z-index:45; background:#166534; color:#fff; border:0; border-radius:999px; padding:8px 16px; font:800 14px Cairo, Tahoma, sans-serif; box-shadow:0 6px 20px rgba(0,0,0,.25); cursor:pointer; }
   @media (min-width:700px) { :root { --fs:29px; } }
 </style>
@@ -469,10 +477,24 @@
     if (!need) { if (b) b.remove(); return; }
     if (!b) { b = document.createElement('button'); b.id = 'followBtn'; b.className = 'follow'; b.type = 'button'; b.textContent = '🔗 العودة إلى صفحة المعلم/ة'; b.onclick = () => { CALL.follow = true; go(CALL.leader, null, true); }; document.body.appendChild(b); }
   }
+  // ===== عدّاد التكرار أثناء المكالمة =====
+  // تضغط الطالبة الزر بعد كل قراءة للآية فيزيد العدد، و↺ يصفّره لتبدأ العدّ من جديد في آية أخرى
+  function repCounter() {
+    if (document.getElementById('rep')) return;
+    let n = 0; try { n = Number(sessionStorage.getItem('mn_rep')) || 0; } catch (e) {}
+    const w = document.createElement('div'); w.className = 'rep'; w.id = 'rep';
+    w.innerHTML = '<button type="button" class="rep-z" aria-label="تصفير العدّاد" title="تصفير العدّاد">↺</button><button type="button" class="rep-n" aria-label="عدّاد التكرار: اضغط/ي بعد كل تكرار"><small>التكرار</small><b></b></button>';
+    document.body.appendChild(w);
+    const nb = w.querySelector('.rep-n'), b = nb.querySelector('b');
+    const show = () => { b.textContent = AR(n); try { sessionStorage.setItem('mn_rep', String(n)); } catch (e) {} };
+    nb.onclick = () => { n++; show(); nb.classList.remove('bump'); void nb.offsetWidth; nb.classList.add('bump'); try { navigator.vibrate && navigator.vibrate(15); } catch (e) {} };
+    w.querySelector('.rep-z').onclick = () => { if (!n) return; n = 0; show(); try { navigator.vibrate && navigator.vibrate([10, 40, 10]); } catch (e) {} MNItems.toast('صُفّر العدّاد ✓'); };
+    show();
+  }
   function setupCall(sub, edit, nosave) {
     CALL.on = true; CALL.edit = edit; CALL.sub = sub; CALL.day = today(); CALL.nosave = !!nosave;
     if (edit) { MK = LS.get(mkKey(), {}) || {}; }
-    toolsBar(); $('btnLesson').hidden = true;
+    toolsBar(); $('btnLesson').hidden = true; repCounter();
     CH = sb.channel('mkmush-' + sub, { config: { broadcast: { self: false } } });
     CH.on('broadcast', { event: 'state' }, (m) => { if (CALL.edit) return; const d = m.payload || {}; if (!d.page) return; MK[d.page] = d.marks || {}; CALL.leader = d.page; if (CALL.follow && page !== d.page) go(d.page, null, true); else if (page === d.page) { render._keep = true; render(); } followBtn(); })
       .on('broadcast', { event: 'all' }, (m) => { if (CALL.edit) return; const d = m.payload || {}; MK = d.marks || {}; CALL.leader = d.page || CALL.leader; if (CALL.follow && d.page) go(d.page, null, true); else { render._keep = true; render(); } followBtn(); })
