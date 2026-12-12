@@ -170,6 +170,7 @@ body>header .brand,body>header .brand span{color:#C9A45C!important}body>header .
 (function () {
   var all = [], stats = {}, g = '', prog = '';
   var sel = document.getElementById('prog');
+  if (!sel) return; // الصفحة تُحوَّل إلى صفحة المشرفة عند قلة المعلمين قبل اكتمال تحميلها
   MK.PROGRAMS.forEach(function (p) { var o = document.createElement('option'); o.value = o.textContent = p; sel.appendChild(o); });
   sel.onchange = function () { prog = sel.value; draw(); };
   document.getElementById('filters').onclick = function (e) {

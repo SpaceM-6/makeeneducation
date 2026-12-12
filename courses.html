@@ -109,7 +109,7 @@
   }
   function drawIjazat() {
     var M = 'https://maimoonah.com/';
-    var mine = '<div class="mk-box ck-ij"><img src="' + M + 'img/ij-cover-sughra.jpg" alt="غلاف الإجازة في القراءات العشر" onclick="ckZoom(this.src)"><div><h2 style="margin:0 0 6px;color:var(--navy)">إجازات المقرئة الشيخة ميمونة عبدالعزيز ندا</h2>' +
+    var mine = '<div class="mk-box ck-ij"><img src="' + M + 'img/ij-cover-sughra.jpg" alt="غلاف الإجازة في القراءات العشر" onclick="ckZoom(this.src)"><div><h2 style="margin:0 0 6px;color:var(--navy)">إجازات الشيخة ميمونة عبدالعزيز ندا</h2>' +
       '<p style="margin:0 0 10px">المشرفة التعليمية لقسم الفتيات في مكين، مجازة بالقراءات العشر الصغرى والكبرى بالسند المتصل. تُجيز في القراءات العشر كاملة، أو قراءة إمام بروايتيه، أو رواية واحدة، من الصغرى أو الكبرى، بإجازة مكتوبة مختومة عليها رمز تحقق QR.</p>' +
       '<a class="mk-btn" href="' + M + '#ijazat">تصفّح/ي إجازاتها وسجّل/ي</a></div></div>';
     var list = TEACH.filter(function (t) { return t.ijazat && String(t.ijazat).trim() && !/^ميمونة/.test(t.first_name || ''); });

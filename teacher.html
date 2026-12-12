@@ -178,7 +178,7 @@ var BOOKS_HTML = (function () {
     }).catch(function () { main.innerHTML = '<p class="mk-msg">تعذّر التحميل، حدّث/ي الصفحة. <a href="teachers.html">عودة إلى المعلمين</a></p>'; });
     return;
   }
-  if (!/^[0-9a-f-]{36}$/i.test(id)) { main.innerHTML = '<p class="mk-msg">الصفحة غير موجودة. <a href="teachers.html">عودة إلى المعلمين</a></p>'; return; }
+  if (!/^[0-9a-f-]{36}$/i.test(id)) { main.innerHTML = '<p class="mk-msg">الصفحة غير موجودة. <a href="teachers.html">عودة إلى المعلمين</a> · <a href="index.html">الصفحة الرئيسية</a></p>'; return; }
   var q = 'id=eq.' + id;
   Promise.all([
     MK.get('mk_teachers?select=*&published=eq.true&' + q),
