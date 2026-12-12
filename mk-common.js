@@ -231,19 +231,19 @@
         a = document.createElement('a'); a.className = 'mk-hflag';
         btn.parentNode.insertBefore(w, btn); w.appendChild(a); w.appendChild(btn);
       }
-      // زر «مشترك جديد / الدخول» بجانب القائمة، كما في ميمونة
+      // زر «تسجيل / دخول» بجانب القائمة، كما في ميمونة
       if (!btn.parentNode.querySelector('.mk-login')) {
         mkLoginCss();
         var lg = document.createElement('button'); lg.type = 'button'; lg.className = 'mk-login';
-        lg.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M4 12h11"/><path d="M11 8l4 4-4 4"/></svg><span>مشترك جديد / الدخول</span>';
+        lg.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M4 12h11"/><path d="M11 8l4 4-4 4"/></svg><span>تسجيل / دخول</span>';
         lg.onclick = function () { MK.openLogin(); };
         btn.parentNode.insertBefore(lg, btn);
       }
-      // لمن دخل بحسابه: الزر «حسابي» بدل «مشترك جديد / الدخول»، حتى لا يظن أنه غير مسجَّل
+      // لمن دخل بحسابه: الزر «حسابي» بدل «تسجيل / دخول»، حتى لا يظن أنه غير مسجَّل
       var lgb = btn.parentNode.querySelector('.mk-login'), lgs = lgb && lgb.querySelector('span');
       if (lgs) { var on = false;
         try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (!/^sb-.*-auth-token$/.test(k)) continue; var v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && v.access_token && (v.refresh_token || !v.expires_at || v.expires_at * 1000 > Date.now())) on = true; } } catch (e) {}
-        lgs.textContent = on ? 'حسابي' : 'مشترك جديد / الدخول'; }
+        lgs.textContent = on ? 'حسابي' : 'تسجيل / دخول'; }
       a.href = 'today.html#rmd';
       if (!a.querySelector('[data-bell-count]')) a.innerHTML = '<span class="fl mk-bell">' + BELL + '</span><b class="mk-bellc" data-bell-count hidden></b>';
       a.title = title; a.setAttribute('aria-label', title);
@@ -251,6 +251,8 @@
     if (window.MN && MN.paintBell) MN.paintBell();
     else if (!document.querySelector('script[src*="/js/reminders.js"]')) { var sc = document.createElement('script'); sc.src = 'https://maimoonah.com/js/reminders.js?v=1'; sc.defer = true; document.head.appendChild(sc); }
   }
+  // تعبئة بيانات المشتري تلقائيًا لمن دخل بحسابه (الاسم والبريد والجوال والدولة) في كل طلب
+  if (!document.querySelector('script[src*="/js/acct-fill.js"]')) { var af = document.createElement('script'); af.src = 'https://maimoonah.com/js/acct-fill.js?v=1'; af.defer = true; (document.head || document.documentElement).appendChild(af); }
   document.addEventListener('mn-profile', headerFlag);
   document.addEventListener('DOMContentLoaded', function () { headerFlag(); setTimeout(headerFlag, 800); });
   function mkLoginCss() {
@@ -267,14 +269,14 @@
         '#mkLogin a.g{display:block;text-align:center;text-decoration:none;background:#C9A66B;color:#12355B;font-weight:800;border-radius:12px;padding:12px;margin-top:8px}#mkLogin a.n{display:block;text-align:center;text-decoration:none;background:#12355B;color:#fff;font-weight:800;border-radius:12px;padding:12px;margin-top:8px}';
     document.head.appendChild(st);
   }
-  // نافذة «مشترك جديد / الدخول»: إنشاء حساب جديد، أو الدخول إلى لوحة الطالب أو «مكتبتي»
+  // نافذة «تسجيل / دخول»: إنشاء حساب جديد، أو الدخول إلى لوحة الطالب أو «مكتبتي»
   MK.openLogin = function (tab) {
     var m = document.getElementById('mkLogin');
     if (!m) {
       mkLoginCss();
       m = document.createElement('div'); m.id = 'mkLogin'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
-      m.innerHTML = '<div class="bx"><button type="button" class="x" data-x>✕ إغلاق</button><h3>مشترك جديد / الدخول</h3>' +
-        '<div class="tb"><button type="button" data-t="new">مشترك جديد</button><button type="button" data-t="old">دخول</button></div>' +
+      m.innerHTML = '<div class="bx"><button type="button" class="x" data-x>✕ إغلاق</button><h3>تسجيل / دخول</h3>' +
+        '<div class="tb"><button type="button" data-t="new">تسجيل</button><button type="button" data-t="old">دخول</button></div>' +
         '<div data-p="new"><p>أهلًا بك! أنشئ/ي حسابك بحساب جوجل بضغطة واحدة، أو بالبريد ورقم الجوال وكلمة المرور. حساب واحد لمكين ومنصة ميمونة.</p><a class="g" href="student.html?signup=1">إنشاء حساب جديد</a></div>' +
         '<div data-p="old"><p>ادخل/ي بحساب جوجل، أو ببريدك الإلكتروني أو رقم جوالك وكلمة المرور: إلى لوحة الطالب (رابط الحلقة ومواعيدها، ومدة اشتراكك، وملاحظات المعلم/ة لك).</p>' +
         '<a class="n" href="student.html">الدخول إلى لوحة الطالب</a></div></div>';
