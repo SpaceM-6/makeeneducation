@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>تأكيد الحساب | شركة مكين</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FBF8F2;font-family:Tajawal,Cairo,Tahoma,sans-serif;color:#2F4566;text-align:center;padding:20px}.b{max-width:420px;background:#fff;border:1px solid #E7DCC4;border-radius:20px;padding:28px 22px;box-shadow:0 10px 30px rgba(20,46,81,.08)}h1{font-size:22px;margin:0 0 10px}p{line-height:1.9;margin:0}.btn{display:inline-block;margin-top:16px;background:#14403F;color:#fff;text-decoration:none;padding:11px 22px;border-radius:12px;font-weight:700}</style>
+</head>
+<body>
+<div class="b"><h1 id="h">⏳ جارٍ تأكيد بريدك…</h1><p id="p">لحظات من فضلك.</p></div>
+<script src="https://maimoonah.com/js/vendor/supabase-2.45.4.js"></script>
+<script src="https://maimoonah.com/js/sb.js?v=d130"></script>
+<script>
+// رابط التأكيد في رسائلنا يأتي إلى نطاقنا نفسه (لا إلى نطاق Supabase) حتى لا تعدّه صناديق البريد رسالة مشبوهة
+(async function () {
+  var q = new URLSearchParams(location.search), t = q.get('t') || '', type = q.get('type') || 'signup', next = q.get('next') || '/';
+  var OK = ['signup', 'magiclink', 'invite', 'email', 'recovery', 'email_change'];
+  try { var u = new URL(next, location.origin); next = u.origin === location.origin ? u.pathname + u.search + u.hash : '/'; } catch (e) { next = '/'; }
+  history.replaceState(null, '', location.pathname);
+  try {
+    if (!t || OK.indexOf(type) < 0) throw new Error('bad link');
+    var sb = MN.sb(), r = await sb.auth.verifyOtp({ token_hash: t, type: type });
+    if (r.error) { var s = await sb.auth.getSession(); if (!(s && s.data && s.data.session)) throw r.error; }
+    if (type === 'recovery') { try { localStorage.setItem('mn_setpw', '1'); } catch (e) {} }
+    document.getElementById('h').textContent = '✅ تم تأكيد بريدك';
+    document.getElementById('p').textContent = 'جارٍ تحويلك…';
+    location.replace(next);
+  } catch (e) {
+    document.getElementById('h').textContent = 'انتهت صلاحية هذا الرابط';
+    document.getElementById('p').innerHTML = 'رابط التأكيد يُستعمل مرة واحدة ولمدة محدودة. سجّل/ي الدخول، وإن لزم اطلب/ي رابطًا جديدًا.<br><a class="btn" href="/">العودة إلى الموقع</a>';
+  }
+})();
+</script>
+</body>
+</html>
