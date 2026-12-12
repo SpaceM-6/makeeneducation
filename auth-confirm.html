@@ -17,7 +17,12 @@
 (async function () {
   var q = new URLSearchParams(location.search), t = q.get('t') || '', type = q.get('type') || 'signup', next = q.get('next') || '/';
   var OK = ['signup', 'magiclink', 'invite', 'email', 'recovery', 'email_change'];
-  try { var u = new URL(next, location.origin); next = u.origin === location.origin ? u.pathname + u.search + u.hash : '/'; } catch (e) { next = '/'; }
+  try {
+    var u = new URL(next, location.origin);
+    // صفحات مكين: تُحفظ الجلسة في نطاق مكين نفسه، فنمرّر الرابط إلى صفحة التأكيد هناك قبل استعماله
+    if (/^(www\.)?makeeneducation\.com$/.test(u.hostname) && location.hostname !== u.hostname.replace(/^www\./, '')) { location.replace('https://makeeneducation.com/auth-confirm.html' + location.search); return; }
+    next = u.origin === location.origin ? u.pathname + u.search + u.hash : '/';
+  } catch (e) { next = '/'; }
   history.replaceState(null, '', location.pathname);
   try {
     if (!t || OK.indexOf(type) < 0) throw new Error('bad link');
