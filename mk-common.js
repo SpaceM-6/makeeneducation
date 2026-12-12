@@ -239,6 +239,11 @@
         lg.onclick = function () { MK.openLogin(); };
         btn.parentNode.insertBefore(lg, btn);
       }
+      // لمن دخل بحسابه: الزر «حسابي» بدل «مشترك جديد / الدخول»، حتى لا يظن أنه غير مسجَّل
+      var lgb = btn.parentNode.querySelector('.mk-login'), lgs = lgb && lgb.querySelector('span');
+      if (lgs) { var on = false;
+        try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (!/^sb-.*-auth-token$/.test(k)) continue; var v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && v.access_token && (v.refresh_token || !v.expires_at || v.expires_at * 1000 > Date.now())) on = true; } } catch (e) {}
+        lgs.textContent = on ? 'حسابي' : 'مشترك جديد / الدخول'; }
       a.href = 'today.html#rmd';
       if (!a.querySelector('[data-bell-count]')) a.innerHTML = '<span class="fl mk-bell">' + BELL + '</span><b class="mk-bellc" data-bell-count hidden></b>';
       a.title = title; a.setAttribute('aria-label', title);
